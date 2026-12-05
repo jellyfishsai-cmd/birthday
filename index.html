@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#faf6ef" id="metaThemeColor">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Happy 28th Birthday, SOORYA C — A Self-Made Heart | Interactive Wishes Wall</title>
+<meta name="description" content="Tap to open SOORYA C's interactive 28th birthday surprise — with birthday music box, interactive candles, 28 golden notes, and heartfelt wishes.">
+<meta property="og:title" content="🎂 Happy 28th Birthday, SOORYA C — Interactive Wishes Wall">
+<meta property="og:description" content="28 years of quiet strength & grace. Tap to open Soorya C's wax-sealed birthday surprise, blow out the candles, and leave your wish!">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<style>
+  :root{
+    --ink:#2b2330;
+    --ink-soft:#4a424e;
+    --gold:#c9a24b;
+    --gold-deep:#a87f2f;
+    --gold-bright:#e5c16c;
+    --gold-soft:#e8d5a8;
+    --cream:#faf6ef;
+    --cream-deep:#f3ece0;
+    --rose:#b05a6a;
+    --rose-soft:rgba(176,90,106,.14);
+    --card:#ffffff;
+    --muted:#8a8090;
+    --line:#ece3d4;
+    --sage:#7d8f6a;
+    --plum:#7e6a8f;
+    --shadow:0 10px 34px rgba(90,70,50,.09);
+    --shadow-lg:0 20px 55px rgba(70,50,35,.16);
+  }
+  [data-theme="dark"]{
+    --ink:#f4eee2;
+    --ink-soft:#cec5d6;
+    --gold:#dfb96f;
+    --gold-deep:#c9a24b;
+    --gold-bright:#f5d996;
+    --gold-soft:#5c4a2a;
+    --cream:#19141d;
+    --cream-deep:#221b28;
+    --rose:#d88f9e;
+    --rose-soft:rgba(216,143,158,.16);
+    --card:#251d2c;
+    --muted:#9e94a6;
+    --line:#3b3144;
+    --shadow:0 10px 34px rgba(0,0,0,.38);
+    --shadow-lg:0 22px 60px rgba(0,0,0,.55);
+  }
+  *{
+    margin:0;padding:0;box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+  }
+  html{
+    scroll-behavior:smooth;
+    max-width:100%;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+  body{
+    font-family:'Georgia','Times New Roman',serif;
+    background:
+      radial-gradient(circle at 18% 8%, rgba(201,162,75,.13), transparent 42%),
+      radial-gradient(circle at 82% 82%, rgba(176,90,106,.11), transparent 42%),
+      var(--cream);
+    color:var(--ink);
+    min-height:100vh;
+    min-height:100dvh;
+    max-width:100%;
+    line-height:1.62;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+    transition:background .4s ease, color .4s ease;
+  }
+  button, a, input, textarea, select, .candle, .honouree-crest{
+    touch-action:manipulation;
+  }
+
+  /* ---------- Floating petals & starlight ---------- */
+  .petals{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .petal{
+    position:absolute;width:13px;height:13px;opacity:.46;
+    background:radial-gradient(circle at 30% 30%, var(--gold-soft), var(--gold));
+    border-radius:50% 0 50% 50%;
+    animation:drift linear infinite;
+  }
+  .petal.rose-petal{
+    background:radial-gradient(circle at 30% 30%, #f3c6cf, var(--rose));
+    opacity:.34;
+  }
+  @keyframes drift{
+    0%{transform:translateY(-6vh) translateX(0) rotate(0deg);}
+    50%{transform:translateY(50vh) translateX(28px) rotate(180deg);}
+    100%{transform:translateY(106vh) translateX(-20px) rotate(360deg);}
+  }
+
+  /* ---------- Welcome Wax-Sealed Envelope Overlay ---------- */
+  .envelope-overlay{
+    position:fixed;inset:0;z-index:120;
+    background:
+      radial-gradient(circle at 50% 35%, rgba(201,162,75,.22), transparent 60%),
+      rgba(22,16,26,.85);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    display:flex;align-items:center;justify-content:center;
+    padding:max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    transition:opacity .65s ease, visibility .65s ease;
+  }
+  .envelope-overlay.hidden{
+    opacity:0;visibility:hidden;pointer-events:none;
+  }
+  .envelope-card{
+    position:relative;
+    max-width:520px;width:100%;
+    max-height:92dvh;overflow-y:auto;
+    background:var(--card);
+    border:1px solid var(--gold);
+    border-radius:24px;
+    padding:40px 32px 30px;
+    text-align:center;
+    box-shadow:0 28px 80px rgba(0,0,0,.48), inset 0 0 0 5px var(--cream);
+    animation:cardFloatIn .7s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardFloatIn{
+    from{opacity:0;transform:translateY(24px) scale(.95);}
+    to{opacity:1;transform:none;}
+  }
+  .envelope-overlay.opening .envelope-card{
+    animation:cardOpenAway .62s cubic-bezier(.4,0,.2,1) forwards;
+  }
+  @keyframes cardOpenAway{
+    0%{opacity:1;transform:scale(1);}
+    38%{transform:scale(1.03) translateY(-6px);}
+    100%{opacity:0;transform:scale(1.07) translateY(-28px);}
+  }
+  .envelope-eyebrow{
+    font-size:.71rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:10px;
+  }
+  .envelope-to{
+    font-size:.94rem;color:var(--muted);font-style:italic;margin-bottom:4px;
+  }
+  .envelope-name{
+    font-size:clamp(1.95rem,7vw,2.95rem);
+    letter-spacing:.12em;
+    font-weight:400;
+    white-space:nowrap;
+    background:linear-gradient(120deg,var(--gold-deep),var(--gold-bright),var(--rose),var(--gold));
+    background-size:220% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:goldShimmer 5s linear infinite;
+    margin-bottom:12px;
+  }
+  @keyframes goldShimmer{
+    0%{background-position:0% center;}
+    100%{background-position:220% center;}
+  }
+  .envelope-msg{
+    font-size:.96rem;color:var(--ink-soft);max-width:410px;margin:0 auto 22px;line-height:1.58;
+  }
+  .wax-seal-btn{
+    position:relative;
+    width:98px;height:98px;border-radius:50%;
+    margin:0 auto 14px;
+    border:2px solid #f5d996;
+    background:radial-gradient(circle at 32% 28%, #e6c16e, #b5842e 62%, #855c18 100%);
+    color:#fff9ec;
+    cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    box-shadow:0 10px 28px rgba(168,127,47,.48), inset 0 2px 6px rgba(255,255,255,.45);
+    transition:transform .25s ease, box-shadow .25s ease;
+    font-family:'Georgia',serif;
+  }
+  .wax-seal-btn::after{
+    content:"";position:absolute;inset:-4px;border-radius:50%;
+    border:2px solid rgba(201,162,75,.55);
+    pointer-events:none;
+    animation:sealHalo 2.2s ease-out infinite;
+  }
+  @keyframes sealHalo{
+    0%{transform:scale(1);opacity:.85;}
+    100%{transform:scale(1.25);opacity:0;}
+  }
+  .wax-seal-btn::before{
+    content:"";position:absolute;inset:6px;border-radius:50%;
+    border:1px dashed rgba(255,248,230,.58);
+  }
+  .wax-seal-btn:hover{
+    transform:scale(1.08) rotate(-3deg);
+  }
+  .wax-seal-initials{
+    font-size:1.55rem;letter-spacing:.08em;font-weight:bold;line-height:1;
+    text-shadow:0 1px 3px rgba(70,40,0,.45);
+  }
+  .wax-seal-sub{
+    font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;margin-top:5px;opacity:.95;
+  }
+  .envelope-open-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(120deg,var(--gold),var(--gold-deep));
+    color:#fff;border:none;border-radius:50px;
+    padding:12px 24px;font-family:inherit;font-size:.92rem;
+    letter-spacing:.05em;cursor:pointer;
+    box-shadow:0 6px 18px rgba(201,162,75,.32);
+    margin-bottom:12px;width:100%;max-width:310px;justify-content:center;
+    transition:transform .2s ease;
+  }
+  .envelope-open-pill:hover{transform:translateY(-2px);}
+  .envelope-quiet-btn{
+    display:block;margin:0 auto;
+    background:none;border:none;color:var(--muted);font-family:inherit;
+    font-size:.78rem;text-decoration:underline;cursor:pointer;padding:4px 8px;
+  }
+  .envelope-quiet-btn:hover{color:var(--ink);}
+
+  /* ---------- Sticky Top Bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:35;
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+    padding:calc(10px + env(safe-area-inset-top, 0px)) 20px 10px;
+    max-width:1120px;margin:0 auto;
+    background:rgba(250,246,239,.86);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(201,162,75,.18);
+    border-radius:0 0 16px 16px;
+  }
+  [data-theme="dark"] .topbar{
+    background:rgba(25,20,29,.86);
+  }
+  .topbar .brand{
+    font-size:.86rem;letter-spacing:.15em;color:var(--gold);
+    text-transform:uppercase;font-weight:bold;white-space:nowrap;
+  }
+  .topbar .brand span{color:var(--rose);}
+  .topbar .brand .brand-sub{font-weight:normal;}
+  .topbar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+  .icon-btn{
+    background:var(--card);border:1px solid var(--line);border-radius:50px;
+    height:38px;min-width:38px;padding:0 12px;font-size:.94rem;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    color:var(--ink);font-family:'Georgia',serif;
+  }
+  .icon-btn .btn-label{font-size:.77rem;letter-spacing:.03em;white-space:nowrap;}
+  .icon-btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 4px 14px rgba(201,162,75,.18);}
+  .icon-btn.playing{
+    border-color:var(--gold);
+    background:rgba(201,162,75,.18);
+    color:var(--gold-deep);
+    animation:gentlePulse 1.9s infinite;
+  }
+  [data-theme="dark"] .icon-btn.playing{color:var(--gold-bright);}
+  @keyframes gentlePulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(201,162,75,.4);}
+    50%{box-shadow:0 0 0 7px rgba(201,162,75,0);}
+  }
+
+  /* Equalizer bars inside music button when playing */
+  .eq-bars{
+    display:none;align-items:flex-end;gap:2px;height:13px;
+  }
+  .icon-btn.playing .eq-bars{display:inline-flex;}
+  .eq-bars i{
+    display:block;width:2.5px;background:var(--gold-deep);border-radius:2px;
+    animation:eqBounce .7s ease-in-out infinite alternate;
+  }
+  [data-theme="dark"] .eq-bars i{background:var(--gold-bright);}
+  .eq-bars i:nth-child(1){height:5px;animation-delay:0s;}
+  .eq-bars i:nth-child(2){height:12px;animation-delay:.18s;}
+  .eq-bars i:nth-child(3){height:8px;animation-delay:.34s;}
+  @keyframes eqBounce{
+    from{transform:scaleY(.35);}
+    to{transform:scaleY(1);}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;z-index:5;text-align:center;padding:38px 20px 24px;}
+  .hero .badge{
+    display:inline-block;letter-spacing:.26em;font-size:.71rem;
+    text-transform:uppercase;color:var(--gold);
+    border:1px solid var(--gold-soft);border-radius:50px;
+    padding:7px 20px;margin-bottom:20px;background:rgba(255,255,255,.55);
+    animation:fadeDown .8s ease both;
+  }
+  [data-theme="dark"] .hero .badge{background:rgba(37,29,43,.65);}
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:none;}}
+
+  /* Personalized Name Crest for SOORYA C */
+  .honouree-crest{
+    max-width:620px;margin:0 auto 22px;
+    padding:24px 24px 20px;
+    border-radius:22px;
+    background:linear-gradient(145deg, rgba(255,255,255,.76), rgba(250,246,239,.44));
+    border:1px solid var(--gold-soft);
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    user-select:none;
+    position:relative;
+    transition:transform .26s ease, box-shadow .26s ease, border-color .26s ease;
+    animation:fadeDown .85s ease .08s both;
+  }
+  [data-theme="dark"] .honouree-crest{
+    background:linear-gradient(145deg, rgba(44,34,53,.82), rgba(28,22,34,.58));
+  }
+  .honouree-crest:hover{
+    transform:translateY(-3px);
+    border-color:var(--gold);
+    box-shadow:0 16px 42px rgba(201,162,75,.2);
+  }
+  .honouree-crest:active{transform:scale(.985);}
+  .monogram-ring{
+    width:50px;height:50px;border-radius:50%;
+    margin:0 auto 10px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg, var(--gold), var(--rose));
+    color:#fff;font-size:1.02rem;letter-spacing:.1em;font-weight:bold;
+    box-shadow:0 6px 18px rgba(201,162,75,.32);
+  }
+  .honouree-sub{
+    font-size:.8rem;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:4px;
+  }
+  .honouree-name{
+    font-size:clamp(2.2rem,8.5vw,4.5rem);
+    letter-spacing:.12em;
+    line-height:1.12;
+    font-weight:400;
+    white-space:nowrap;
+    background:linear-gradient(115deg, var(--gold-deep) 0%, var(--gold-bright) 35%, var(--rose) 68%, var(--gold-deep) 100%);
+    background-size:220% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:goldShimmer 6s linear infinite;
+    margin-bottom:10px;
+  }
+  .honouree-blessings-pill{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+    font-size:.79rem;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);
+    padding:6px 14px;border-radius:50px;
+  }
+  .honouree-blessings-pill b{color:var(--gold);}
+
+  .hero h1{
+    font-size:clamp(1.75rem,5vw,2.95rem);font-weight:400;
+    letter-spacing:.02em;line-height:1.22;margin-bottom:14px;
+    animation:fadeDown .8s ease .15s both;
+  }
+  .hero h1 span{color:var(--gold);font-style:italic;}
+  .hero p.lead{
+    max-width:660px;margin:0 auto;font-size:1.03rem;color:var(--ink-soft);
+    min-height:3.6em;white-space:pre-wrap;
+  }
+  .cursor-blink{display:inline-block;width:2px;height:1.1em;background:var(--gold);
+    animation:blink .6s steps(1) infinite;vertical-align:-2px;margin-left:2px;}
+  @keyframes blink{50%{opacity:0;}}
+  .quote{
+    max-width:590px;margin:24px auto 0;font-style:italic;color:var(--rose);
+    border-left:3px solid var(--gold-soft);padding-left:16px;text-align:left;
+    font-size:.98rem;
+    animation:fadeUp .8s ease 1.1s both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4, minmax(0, 1fr));
+    gap:16px;
+    margin:32px auto 8px;
+    max-width:780px;
+  }
+  .stat{
+    text-align:center;animation:fadeUp .8s ease 1.3s both;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 12px;
+    box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .22s ease, border-color .22s ease;
+  }
+  .stat:hover{transform:translateY(-3px);border-color:var(--gold);}
+  .stat:active{transform:scale(.98);}
+  .stat b{display:block;font-size:1.75rem;color:var(--gold);line-height:1.15;}
+  .stat small{font-size:.69rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:3px;}
+
+  /* ---------- Interactive Quick Jump Strip ---------- */
+  .journey-pills{
+    position:relative;z-index:5;
+    display:flex;justify-content:center;gap:10px;flex-wrap:wrap;
+    max-width:860px;margin:14px auto 30px;padding:4px 20px;
+  }
+  .journey-pill{
+    text-decoration:none;font-size:.82rem;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);
+    padding:8px 16px;border-radius:50px;white-space:nowrap;flex-shrink:0;
+    transition:all .2s ease;
+  }
+  .journey-pill:hover{border-color:var(--gold);color:var(--gold-deep);transform:translateY(-2px);}
+
+  /* ---------- Interactive Cake Stage ---------- */
+  .cake-stage{
+    position:relative;z-index:5;
+    display:flex;flex-direction:column;align-items:center;
+    margin:8px auto 40px;padding:28px 20px;
+    width:calc(100% - 32px);
+    max-width:720px;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .cake-stage .section-tag{
+    font-size:.71rem;letter-spacing:.25em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:6px;
+  }
+  .cake-stage h2{
+    font-size:1.45rem;font-weight:400;margin-bottom:6px;text-align:center;
+  }
+  .cake-stage h2 span{color:var(--gold);}
+  .cake-stage .cake-hint{
+    font-size:.88rem;color:var(--muted);margin-bottom:16px;
+    text-align:center;max-width:500px;
+  }
+  .cake-stage .cake-hint b{color:var(--gold);}
+  .cake{
+    position:relative;width:230px;height:300px;cursor:pointer;
+    user-select:none;margin-top:6px;transform-origin:center center;
+  }
+  .cake-topper{
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    white-space:nowrap;
+    font-size:.76rem;letter-spacing:.18em;font-weight:bold;
+    color:var(--gold-deep);
+    background:rgba(255,251,242,.96);
+    border:1px solid var(--gold);
+    padding:5px 14px;border-radius:50px;
+    box-shadow:0 4px 14px rgba(201,162,75,.28);
+    z-index:2;
+  }
+  [data-theme="dark"] .cake-topper{
+    background:rgba(37,29,44,.96);color:var(--gold-bright);
+  }
+  .cake-topper::after{
+    content:"";position:absolute;left:50%;bottom:-62px;transform:translateX(-50%);
+    width:1.5px;height:62px;background:linear-gradient(180deg,var(--gold),rgba(201,162,75,.3));
+  }
+  .cake-plate{
+    position:absolute;bottom:0;left:-25px;width:280px;height:26px;
+    background:linear-gradient(#e8d5a8,#c9a24b);border-radius:60px;
+    box-shadow:0 8px 20px rgba(90,70,50,.18);
+  }
+  .cake-layer{position:absolute;border-radius:14px;}
+  .cake-layer.l1{left:20px;bottom:26px;width:190px;height:70px;
+    background:linear-gradient(#f3e2c0,#e0c79a);}
+  .cake-layer.l2{left:45px;bottom:96px;width:140px;height:60px;
+    background:linear-gradient(#f7e8cc,#e8d2a4);}
+  .cake-layer.l3{left:67px;bottom:156px;width:96px;height:52px;
+    background:linear-gradient(#fbf0db,#eedcbb);}
+  .cake-layer::after{
+    content:"";position:absolute;inset:0;border-radius:14px;
+    background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.35) 18px 22px);
+  }
+  .frosting-drip{
+    position:absolute;top:0;left:0;right:0;height:14px;
+    background:linear-gradient(180deg,#fff9ef,rgba(255,249,239,.6));
+    border-radius:14px 14px 8px 8px;
+  }
+  .cherry{
+    position:absolute;width:14px;height:14px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#e58a9a,#b05a6a);
+    box-shadow:0 2px 4px rgba(0,0,0,.15);z-index:2;
+  }
+  .candle{
+    position:absolute;width:13px;height:42px;border-radius:6px;
+    background:repeating-linear-gradient(180deg,var(--gold) 0 8px,#fff8e8 8px 16px);
+    cursor:pointer;transition:transform .15s ease;z-index:4;
+  }
+  /* Generous finger-friendly mobile touch target around each candle */
+  .candle::before{
+    content:"";position:absolute;top:-26px;bottom:-10px;left:-10px;right:-10px;
+  }
+  .candle:hover{transform:scale(1.14);}
+  .candle:active{transform:scale(.95);}
+  .candle.out .flame{opacity:0;transform:translateX(-50%) scale(.2);pointer-events:none;}
+  .flame{
+    position:absolute;top:-24px;left:50%;transform:translateX(-50%);
+    width:14px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%,#fff3b0,#ffb347 50%,#e0651f);
+    box-shadow:0 0 14px 4px rgba(255,140,40,.6);
+    animation:flicker .18s infinite alternate;
+    transform-origin:bottom center;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  @keyframes flicker{
+    0%{transform:translateX(-50%) scale(1) rotate(-2deg);}
+    100%{transform:translateX(-50%) scale(1.12) rotate(2deg);}
+  }
+  .smoke{
+    position:absolute;top:-28px;left:50%;width:8px;height:8px;
+    background:rgba(130,130,140,.55);border-radius:50%;
+    opacity:0;transform:translateX(-50%);
+  }
+  .candle.out .smoke{animation:smokeRise 1.2s ease forwards;}
+  @keyframes smokeRise{
+    0%{opacity:.65;transform:translateX(-50%) translateY(0) scale(1);}
+    100%{opacity:0;transform:translateX(-50%) translateY(-42px) scale(2.6);}
+  }
+  .cake-glow{
+    position:absolute;inset:-50px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,210,120,.3),transparent 70%);
+    opacity:0;transition:opacity .8s ease;pointer-events:none;
+  }
+  .cake.celebrated .cake-glow{opacity:1;animation:glowPulse 2s infinite alternate;}
+  @keyframes glowPulse{from{opacity:.45;}to{opacity:1;}}
+  .cake.celebrated .cake-layer{animation:bounce .8s ease;}
+  @keyframes bounce{0%,100%{transform:translateY(0);}40%{transform:translateY(-10px);}}
+
+  .cake-actions{
+    display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px;width:100%;
+  }
+  .pill-action{
+    border:1px solid var(--line);border-radius:50px;background:var(--cream);
+    color:var(--ink);padding:10px 18px;font-family:'Georgia',serif;
+    font-size:.86rem;cursor:pointer;transition:all .2s ease;
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:42px;
+  }
+  .pill-action:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .pill-action:active{transform:scale(.98);}
+  .pill-action.active{background:rgba(201,162,75,.18);border-color:var(--gold);color:var(--gold-deep);}
+  [data-theme="dark"] .pill-action.active{color:var(--gold-bright);}
+
+  .mic-meter-wrap{
+    display:none;flex-direction:column;align-items:center;gap:6px;
+    margin-top:12px;width:100%;max-width:260px;
+  }
+  .mic-meter-wrap.show{display:flex;}
+  .mic-meter-bar{
+    width:100%;height:8px;background:var(--line);border-radius:50px;overflow:hidden;
+  }
+  .mic-meter-fill{
+    height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--rose));
+    transition:width .08s linear;
+  }
+  .mic-meter-label{font-size:.76rem;color:var(--muted);text-align:center;}
+
+  /* Secret Make-a-Wish Box */
+  .secret-wish-box{
+    display:none;width:100%;max-width:520px;margin-top:22px;
+    padding:22px 20px;border-radius:16px;
+    background:linear-gradient(135deg, rgba(201,162,75,.12), rgba(176,90,106,.10));
+    border:1px solid var(--gold);
+    text-align:center;
+    animation:fadeUp .6s ease both;
+  }
+  .secret-wish-box.show{display:block;}
+  .secret-wish-box h4{font-size:1.08rem;font-weight:400;margin-bottom:6px;color:var(--ink);}
+  .secret-wish-box h4 span{color:var(--gold);}
+  .secret-wish-box p{font-size:.85rem;color:var(--ink-soft);margin-bottom:12px;}
+  .secret-wish-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .secret-wish-row input{
+    flex:1;min-width:190px;border:1px solid var(--gold-soft);border-radius:10px;
+    padding:11px 14px;font-family:inherit;font-size:1rem;
+    background:var(--card);color:var(--ink);
+  }
+  .secret-wish-row button{
+    border:none;border-radius:10px;padding:11px 18px;min-height:44px;
+    background:linear-gradient(120deg,var(--gold),var(--rose));
+    color:#fff;font-family:inherit;font-size:.9rem;cursor:pointer;
+    transition:transform .2s ease;
+  }
+  .secret-wish-row button:hover{transform:translateY(-2px);}
+
+  /* Shooting star animation */
+  .shooting-star{
+    position:fixed;z-index:110;pointer-events:none;
+    width:8px;height:8px;border-radius:50%;
+    background:#fffbe6;
+    box-shadow:0 0 18px 6px rgba(245,217,150,.9), -30px 12px 20px 2px rgba(201,162,75,.6);
+    animation:shootAcross 1.5s cubic-bezier(.15,.7,.3,1) forwards;
+  }
+  @keyframes shootAcross{
+    0%{transform:translate(0,0) scale(.8);opacity:1;}
+    85%{opacity:1;}
+    100%{transform:translate(72vw,-62vh) scale(1.3);opacity:0;}
+  }
+
+  /* ---------- 28 Golden Notes Jar for SOORYA C ---------- */
+  .reasons-stage{
+    position:relative;z-index:5;
+    width:calc(100% - 32px);
+    max-width:720px;margin:0 auto 44px;
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:30px 26px;box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .reasons-stage .section-tag{
+    font-size:.71rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;
+  }
+  .reasons-stage h3{font-size:1.42rem;font-weight:400;margin-bottom:6px;}
+  .reasons-stage h3 span{color:var(--gold);}
+  .reasons-stage .sub{font-size:.88rem;color:var(--muted);margin-bottom:18px;}
+
+  .note-card-deck{
+    position:relative;
+    max-width:560px;margin:0 auto 18px;
+    min-height:152px;
+    padding:24px 22px 20px;
+    border-radius:18px;
+    background:
+      radial-gradient(circle at top right, rgba(201,162,75,.14), transparent 55%),
+      var(--cream);
+    border:1px solid var(--gold-soft);
+    box-shadow:inset 0 0 0 4px var(--card), 0 8px 24px rgba(90,70,50,.08);
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .note-card-deck.flipping{
+    transform:rotateX(22deg) scale(.97);
+    opacity:.45;
+  }
+  .note-number{
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--rose);margin-bottom:10px;
+  }
+  .note-text{
+    font-size:1.06rem;color:var(--ink);font-style:italic;line-height:1.55;
+    max-width:470px;
+  }
+  .reasons-controls{
+    display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .gold-btn{
+    background:linear-gradient(120deg,var(--gold),var(--gold-deep));
+    color:#fff;border:none;border-radius:50px;
+    padding:11px 24px;min-height:44px;
+    font-family:'Georgia',serif;font-size:.9rem;
+    letter-spacing:.05em;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    box-shadow:0 6px 18px rgba(201,162,75,.3);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .gold-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,75,.42);}
+  .gold-btn:active{transform:scale(.98);}
+  .reasons-progress{
+    font-size:.78rem;color:var(--muted);margin-top:12px;
+  }
+  .reasons-progress b{color:var(--gold);}
+
+  /* ---------- Letter to SOORYA C ---------- */
+  .letter{
+    position:relative;z-index:5;
+    width:calc(100% - 32px);
+    max-width:720px;margin:0 auto 46px;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:36px 32px 26px;box-shadow:var(--shadow);
+  }
+  .letter .label{
+    position:absolute;top:-14px;left:24px;
+    background:linear-gradient(120deg,var(--gold),var(--gold-deep));
+    color:#fff;font-size:.7rem;
+    letter-spacing:.22em;text-transform:uppercase;
+    padding:6px 16px;border-radius:50px;
+    box-shadow:0 4px 12px rgba(201,162,75,.3);
+  }
+  .letter p{font-size:1.01rem;color:var(--ink-soft);font-style:italic;white-space:pre-line;line-height:1.74;}
+  .letter textarea{
+    width:100%;min-height:180px;border:1px solid var(--gold);border-radius:12px;
+    padding:14px;font-family:'Georgia',serif;font-size:1rem;font-style:italic;
+    background:var(--cream);color:var(--ink);resize:vertical;
+  }
+  .letter-footer{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+    margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);
+  }
+  .letter-footer-btns{display:flex;gap:8px;flex-wrap:wrap;width:100%;}
+  .warmth-btn{
+    border:1px solid var(--gold-soft);border-radius:50px;
+    background:rgba(201,162,75,.1);color:var(--ink);
+    padding:9px 18px;min-height:42px;font-family:inherit;font-size:.86rem;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:all .2s ease;
+  }
+  .warmth-btn:hover{border-color:var(--rose);background:var(--rose-soft);transform:translateY(-2px);}
+  .warmth-btn:active{transform:scale(.98);}
+  .warmth-btn b{color:var(--rose);}
+
+  /* ---------- Wishes Wall ---------- */
+  .wall-wrap{position:relative;z-index:5;max-width:1080px;margin:0 auto;padding:0 16px 52px;}
+  .wall-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:14px;}
+  .wall-head h2{font-size:1.6rem;font-weight:400;}
+  .wall-head h2 span{color:var(--gold);}
+  .count{font-size:.85rem;color:var(--muted);}
+
+  .goal{max-width:600px;margin:0 auto 20px;}
+  .goal .goal-row{display:flex;justify-content:space-between;font-size:.81rem;color:var(--muted);margin-bottom:6px;gap:8px;}
+  .goal .goal-row b{color:var(--gold);}
+  .goal .bar{height:10px;border-radius:50px;background:var(--line);overflow:hidden;}
+  .goal .fill{
+    height:100%;width:0;border-radius:50px;
+    background:linear-gradient(90deg,var(--gold),var(--rose));
+    transition:width .8s cubic-bezier(.2,.8,.2,1);
+  }
+
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center;justify-content:space-between;}
+  .controls-left{display:flex;gap:10px;flex-wrap:wrap;align-items:center;flex:1;}
+  .controls input[type="search"],.controls select{
+    border:1px solid var(--line);border-radius:10px;
+    padding:10px 14px;min-height:42px;
+    font-family:'Georgia',serif;font-size:1rem;
+    background:var(--card);color:var(--ink);
+  }
+  .controls input[type="search"]{width:250px;max-width:100%;}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px;}
+  .chip{
+    border:1px solid var(--line);border-radius:50px;background:var(--card);
+    padding:8px 16px;min-height:38px;font-size:.84rem;cursor:pointer;color:var(--ink-soft);
+    transition:all .2s ease;font-family:'Georgia',serif;white-space:nowrap;flex-shrink:0;
+  }
+  .chip:hover{border-color:var(--gold);transform:translateY(-2px);}
+  .chip.active{background:var(--gold);color:#fff;border-color:var(--gold);}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;}
+  .wish{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 20px;position:relative;box-shadow:var(--shadow);
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    animation:rise .5s ease both;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .wish:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(90,70,50,.14);border-color:var(--gold-soft);}
+  @keyframes rise{from{opacity:0;transform:translateY(18px) scale(.98);}to{opacity:1;transform:none;}}
+  .wish .quote-mark{
+    position:absolute;top:6px;right:16px;font-size:2.9rem;line-height:1;
+    color:var(--gold-soft);font-family:Arial,sans-serif;pointer-events:none;
+  }
+  .wish .top-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:.92rem;font-weight:bold;font-family:Arial,sans-serif;
+  }
+  .who{font-size:.88rem;font-weight:bold;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .wish-sticker{font-size:1rem;}
+  .tag{
+    font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:3px 10px;border-radius:50px;margin-top:3px;display:inline-block;
+  }
+  .tag-Admiration{background:rgba(201,162,75,.18);color:var(--gold-deep);}
+  [data-theme="dark"] .tag-Admiration{color:var(--gold-bright);}
+  .tag-Gratitude{background:rgba(176,90,106,.16);color:var(--rose);}
+  .tag-Memory{background:rgba(125,143,106,.18);color:var(--sage);}
+  .tag-Encouragement{background:rgba(126,106,143,.18);color:var(--plum);}
+  .wish p{font-size:.97rem;color:var(--ink-soft);margin-bottom:14px;word-wrap:break-word;overflow-wrap:anywhere;}
+  .wish .meta{font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;}
+  .wish .del{
+    background:none;border:none;color:var(--muted);cursor:pointer;
+    font-size:.75rem;text-decoration:underline;opacity:0;transition:opacity .2s;padding:4px;
+  }
+  body.admin .wish .del{opacity:1;}
+  .wish .del:hover{color:var(--rose);}
+
+  .reactions{display:flex;gap:7px;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;flex-wrap:wrap;}
+  .react-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    border:1px solid var(--line);border-radius:50px;background:transparent;
+    padding:6px 12px;min-height:36px;font-size:.84rem;cursor:pointer;color:var(--ink-soft);
+    font-family:'Georgia',serif;transition:all .2s ease;
+  }
+  .react-btn:hover{transform:translateY(-2px) scale(1.04);border-color:var(--gold);}
+  .react-btn:active{transform:scale(.95);}
+  .react-btn.active{border-color:var(--gold);background:rgba(201,162,75,.14);color:var(--gold-deep);}
+  [data-theme="dark"] .react-btn.active{color:var(--gold-bright);}
+
+  .empty{
+    grid-column:1/-1;text-align:center;padding:44px 18px;
+    border:2px dashed var(--gold-soft);border-radius:14px;color:var(--muted);
+  }
+
+  /* ---------- Leave a Wish Form ---------- */
+  .form-card{
+    position:relative;z-index:5;
+    width:calc(100% - 32px);
+    max-width:660px;margin:0 auto 46px;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:32px 28px;box-shadow:var(--shadow);
+  }
+  .form-card h3{font-size:1.36rem;font-weight:400;margin-bottom:6px;}
+  .form-card h3 span{color:var(--gold);}
+  .form-card .hint{font-size:.86rem;color:var(--muted);margin-bottom:14px;}
+  .prompt-starters{
+    display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;
+  }
+  .starter-chip{
+    border:1px dashed var(--gold-soft);border-radius:50px;
+    background:var(--cream);color:var(--ink-soft);
+    padding:7px 13px;min-height:36px;font-size:.78rem;font-family:inherit;cursor:pointer;
+    transition:all .2s ease;white-space:nowrap;flex-shrink:0;
+  }
+  .starter-chip:hover{border-color:var(--gold);color:var(--gold-deep);}
+  .form-card label{
+    display:block;font-size:.75rem;letter-spacing:.09em;color:var(--gold);
+    margin:16px 0 6px;text-transform:uppercase;
+  }
+  .form-card input,.form-card textarea,.form-card select{
+    width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;font-family:'Georgia',serif;font-size:1rem;
+    background:var(--cream);color:var(--ink);resize:vertical;
+  }
+  .form-card input:focus,.form-card textarea:focus,.form-card select:focus,
+  .controls input:focus,.controls select:focus{outline:2px solid var(--gold-soft);border-color:var(--gold);}
+  .sticker-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .sticker-opt{
+    border:1px solid var(--line);border-radius:50px;background:var(--cream);
+    padding:7px 13px;min-height:38px;font-size:.85rem;cursor:pointer;color:var(--ink-soft);
+    font-family:inherit;transition:all .18s ease;
+  }
+  .sticker-opt.selected{
+    border-color:var(--gold);background:rgba(201,162,75,.16);color:var(--ink);font-weight:bold;
+  }
+  .counter{text-align:right;font-size:.75rem;color:var(--muted);margin-top:6px;}
+  .counter.warn{color:var(--rose);}
+  .form-card button.primary{
+    margin-top:22px;width:100%;min-height:48px;
+    background:linear-gradient(120deg,var(--gold),var(--gold-deep));
+    color:#fff;border:none;border-radius:12px;
+    padding:14px;font-size:1rem;letter-spacing:.08em;cursor:pointer;
+    font-family:'Georgia',serif;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .form-card button.primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 22px rgba(201,162,75,.38);}
+  .form-card button.primary:disabled{opacity:.5;cursor:not-allowed;}
+
+  /* ---------- Keepsake & Share Banner ---------- */
+  .keepsake-bar{
+    position:relative;z-index:5;
+    width:calc(100% - 32px);
+    max-width:720px;margin:0 auto 44px;
+    padding:22px 24px;border-radius:18px;
+    background:linear-gradient(135deg, rgba(201,162,75,.14), rgba(176,90,106,.10));
+    border:1px solid var(--gold-soft);
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .keepsake-bar h4{font-size:1.08rem;font-weight:400;margin-bottom:3px;}
+  .keepsake-bar h4 span{color:var(--gold);}
+  .keepsake-bar p{font-size:.84rem;color:var(--ink-soft);}
+  .keepsake-actions{display:flex;gap:10px;flex-wrap:wrap;}
+
+  /* ---------- Admin panel ---------- */
+  .admin-panel{
+    position:relative;z-index:5;
+    width:calc(100% - 32px);
+    max-width:660px;margin:0 auto 46px;display:none;
+    background:var(--card);border:1px solid var(--gold);border-radius:18px;
+    padding:24px 24px;box-shadow:var(--shadow);
+  }
+  body.admin .admin-panel{display:block;}
+  .admin-panel h4{font-size:1.1rem;font-weight:400;margin-bottom:4px;}
+  .admin-panel h4 span{color:var(--gold);}
+  .admin-panel .admin-hint{font-size:.78rem;color:var(--muted);margin-bottom:16px;}
+  .admin-panel .row{display:flex;gap:10px;flex-wrap:wrap;}
+  .admin-panel button{
+    border:1px solid var(--line);border-radius:10px;background:var(--cream);
+    color:var(--ink);padding:10px 16px;min-height:42px;font-family:'Georgia',serif;
+    font-size:.88rem;cursor:pointer;transition:all .2s ease;
+  }
+  .admin-panel button:hover{border-color:var(--gold);}
+  .admin-panel button.danger:hover{border-color:var(--rose);color:var(--rose);}
+
+  /* ---------- Spotlight Cinema Modal ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:130;
+    background:rgba(20,15,24,.85);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    display:none;align-items:center;justify-content:center;padding:16px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .spotlight-card{
+    position:relative;max-width:640px;width:100%;
+    max-height:90dvh;overflow-y:auto;
+    background:var(--card);border:1px solid var(--gold);border-radius:24px;
+    padding:40px 28px 26px;text-align:center;box-shadow:var(--shadow-lg);
+    animation:cardFloatIn .38s ease both;
+  }
+  .spotlight-close{
+    position:absolute;top:14px;right:14px;
+    background:var(--cream);border:1px solid var(--line);border-radius:50%;
+    width:38px;height:38px;cursor:pointer;color:var(--ink);font-size:1rem;
+  }
+  .spotlight-eyebrow{
+    font-size:.71rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;
+  }
+  .spotlight-quote{
+    font-size:clamp(1.08rem,3.4vw,1.45rem);font-style:italic;color:var(--ink);
+    line-height:1.58;margin-bottom:18px;min-height:4.2em;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .spotlight-from{font-size:.94rem;font-weight:bold;color:var(--rose);margin-bottom:4px;}
+  .spotlight-cat{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+  .spotlight-swipe-hint{font-size:.72rem;color:var(--muted);margin-top:12px;display:none;}
+  .spotlight-nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;}
+
+  /* Custom Dialog Modal */
+  .dialog-box{
+    max-width:410px;width:100%;
+    background:var(--card);border:1px solid var(--gold);border-radius:20px;
+    padding:26px 22px;box-shadow:var(--shadow-lg);text-align:center;
+  }
+  .dialog-box h4{font-size:1.15rem;font-weight:400;margin-bottom:8px;}
+  .dialog-box p{font-size:.88rem;color:var(--ink-soft);margin-bottom:16px;}
+  .dialog-box input{
+    width:100%;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;font-family:inherit;font-size:1rem;
+    background:var(--cream);color:var(--ink);margin-bottom:16px;
+  }
+  .dialog-actions{display:flex;justify-content:center;gap:10px;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    position:relative;z-index:5;text-align:center;
+    padding:22px 18px 40px;color:var(--muted);font-size:.85rem;
+  }
+  footer b{color:var(--gold);}
+  .footer-links{
+    display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px;
+  }
+  .footer-link-btn{
+    background:none;border:none;color:var(--gold-deep);font-family:inherit;
+    font-size:.8rem;text-decoration:underline;cursor:pointer;
+  }
+  [data-theme="dark"] .footer-link-btn{color:var(--gold-bright);}
+
+  /* ---------- Toast & Confetti ---------- */
+  #toasts{
+    position:fixed;bottom:max(20px, calc(env(safe-area-inset-bottom, 0px) + 14px));
+    left:50%;transform:translateX(-50%);
+    z-index:150;display:flex;flex-direction:column;gap:8px;align-items:center;
+    width:calc(100% - 28px);max-width:520px;pointer-events:none;
+  }
+  .toast{
+    background:var(--ink);color:var(--cream);border:1px solid var(--gold);
+    border-radius:18px;padding:11px 20px;font-size:.86rem;line-height:1.4;
+    box-shadow:0 8px 26px rgba(0,0,0,.28);
+    animation:toastIn .32s ease both;text-align:center;
+    width:fit-content;max-width:100%;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:140;overflow:hidden;}
+  .confetti i{position:absolute;width:9px;height:9px;opacity:.92;animation:fall linear forwards;}
+  @keyframes fall{0%{transform:translateY(-10vh) rotate(0);}100%{transform:translateY(110vh) rotate(720deg);}}
+  .burst{position:fixed;pointer-events:none;z-index:140;width:0;height:0;overflow:visible;}
+  .burst i{position:absolute;width:8px;height:8px;animation:burstFly 1s ease-out forwards;}
+  @keyframes burstFly{
+    0%{transform:translate(0,0) rotate(0) scale(1);opacity:1;}
+    100%{transform:translate(var(--dx),var(--dy)) rotate(540deg) scale(.4);opacity:0;}
+  }
+  .float-heart{
+    position:fixed;pointer-events:none;z-index:140;font-size:1.25rem;
+    animation:heartRise 1.45s ease-out forwards;
+  }
+  @keyframes heartRise{
+    0%{transform:translate(-50%,0) scale(.7);opacity:1;}
+    100%{transform:translate(calc(-50% + var(--hx)), -105px) scale(1.32);opacity:0;}
+  }
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease, transform .65s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ==========================================================
+     DEDICATED MOBILE-READY RESPONSIVE OPTIMIZATIONS
+     ========================================================== */
+  @media (max-width: 768px){
+    .topbar{
+      padding:calc(8px + env(safe-area-inset-top, 0px)) 12px 8px;
+      border-radius:0 0 14px 14px;
+    }
+    .topbar .brand{
+      font-size:.76rem;letter-spacing:.1em;
+    }
+    .topbar .brand .brand-sub{display:none;}
+    .icon-btn .btn-label{display:none;}
+    .icon-btn{
+      padding:0;width:36px;height:36px;min-width:36px;font-size:.92rem;
+    }
+    .icon-btn.playing{
+      width:auto;padding:0 10px;
+    }
+
+    .envelope-card{
+      padding:28px 20px 22px;
+      border-radius:20px;
+    }
+    .wax-seal-btn{width:88px;height:88px;}
+
+    .hero{padding:24px 16px 18px;}
+    .hero .badge{font-size:.66rem;letter-spacing:.2em;padding:6px 15px;margin-bottom:16px;}
+    .honouree-crest{padding:18px 14px 16px;border-radius:18px;margin-bottom:18px;}
+    .honouree-name{letter-spacing:.08em;}
+    .honouree-blessings-pill{font-size:.75rem;padding:5px 12px;}
+    .hero p.lead{font-size:.97rem;min-height:4.4em;}
+    .quote{font-size:.93rem;margin-top:20px;}
+
+    /* Clean 2x2 symmetric grid on mobile */
+    .stats{
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+      margin-top:24px;
+    }
+    .stat{padding:12px 10px;border-radius:14px;}
+    .stat b{font-size:1.5rem;}
+    .stat small{font-size:.66rem;}
+
+    /* Horizontal swipeable quick-jump strip */
+    .journey-pills{
+      justify-content:flex-start;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      padding:4px 16px 8px;
+      margin:10px auto 22px;
+    }
+    .journey-pills::-webkit-scrollbar{display:none;}
+
+    .cake-stage{padding:22px 14px;margin-bottom:30px;border-radius:18px;}
+    .cake-stage h2{font-size:1.3rem;}
+    .cake-stage .cake-hint{font-size:.83rem;}
+    .cake-actions{gap:8px;}
+    .cake-actions .pill-action{flex:1 1 calc(50% - 8px);font-size:.82rem;padding:10px 12px;}
+    .secret-wish-row{flex-direction:column;}
+    .secret-wish-row input,.secret-wish-row button{width:100%;}
+
+    .reasons-stage{padding:24px 16px;margin-bottom:32px;border-radius:18px;}
+    .reasons-stage h3{font-size:1.28rem;}
+    .note-card-deck{padding:20px 16px;min-height:142px;}
+    .note-text{font-size:.98rem;}
+    .reasons-controls{flex-direction:column;width:100%;}
+    .reasons-controls .gold-btn,
+    .reasons-controls .pill-action{width:100%;}
+
+    .letter{padding:30px 18px 20px;margin-bottom:34px;border-radius:18px;}
+    .letter .label{left:18px;font-size:.66rem;padding:5px 14px;}
+    .letter p{font-size:.96rem;line-height:1.68;}
+    .letter-footer-btns button{flex:1 1 auto;}
+
+    .wall-wrap{padding:0 16px 40px;}
+    .wall-head h2{font-size:1.4rem;}
+    .controls{flex-direction:column;align-items:stretch;}
+    .controls-left{width:100%;}
+    .controls input[type="search"]{width:100%;flex:1 1 100%;}
+    .controls select{flex:1;}
+    .controls > .pill-action{width:100%;}
+
+    /* Swipeable category filter pills on mobile */
+    .chips{
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      padding-bottom:4px;
+      margin-bottom:18px;
+    }
+    .chips::-webkit-scrollbar{display:none;}
+
+    .grid{grid-template-columns:1fr;gap:16px;}
+
+    .form-card{padding:24px 18px;margin-bottom:34px;border-radius:18px;}
+    .prompt-starters{
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      padding-bottom:4px;
+    }
+    .prompt-starters::-webkit-scrollbar{display:none;}
+
+    .keepsake-bar{padding:20px 18px;margin-bottom:34px;text-align:center;justify-content:center;}
+    .keepsake-actions{width:100%;flex-direction:column;}
+    .keepsake-actions button{width:100%;}
+
+    .spotlight-card{padding:34px 18px 22px;border-radius:20px;}
+    .spotlight-swipe-hint{display:block;}
+  }
+
+  @media (max-width: 360px){
+    .cake{transform:scale(.88);margin-top:-8px;margin-bottom:-12px;}
+    .honouree-name{font-size:1.95rem;letter-spacing:.06em;}
+    .topbar .brand{font-size:.7rem;letter-spacing:.07em;}
+    .icon-btn{width:33px;height:33px;min-width:33px;font-size:.86rem;}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    .no-print,.topbar,.controls,.chips,.form-card,.admin-panel,footer,#toasts,
+    .petals,.cake-stage,.goal,.envelope-overlay,.modal-backdrop,.journey-pills,
+    .keepsake-bar,.reasons-controls,.letter-footer,.honouree-blessings-pill{display:none !important;}
+    body{background:#fff;color:#000;}
+    .honouree-name{color:#b08a3e !important;-webkit-text-fill-color:#b08a3e;}
+    .hero,.letter,.wall-wrap,.reasons-stage{padding:12px 0;max-width:100%;box-shadow:none;border:none;width:100%;}
+    .wish{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid;}
+    .wish .del,.reactions{display:none;}
+    .tag{border:1px solid #ccc;background:none;}
+    .reveal{opacity:1 !important;transform:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<!-- INTERACTIVE WAX-SEALED WELCOME ENVELOPE FOR SOORYA C -->
+<div class="envelope-overlay no-print" id="envelopeOverlay" role="dialog" aria-modal="true" aria-label="Birthday welcome card for Soorya C">
+  <div class="envelope-card">
+    <div class="envelope-eyebrow">✦ A Special 28th Birthday Keepsake ✦</div>
+    <div class="envelope-to">Prepared with love &amp; admiration for</div>
+    <div class="envelope-name">SOORYA C</div>
+    <p class="envelope-msg">
+      28 years of quiet strength, grace, and building an extraordinary life with your own two hands.
+      Tap your golden seal to open your surprise — your birthday melody will begin automatically!
+    </p>
+    <button class="wax-seal-btn" id="openSealBtn" title="Open Soorya C's Birthday Surprise & Play Birthday Song">
+      <span class="wax-seal-initials">SC</span>
+      <span class="wax-seal-sub">Tap Seal</span>
+    </button>
+    <div>
+      <button class="envelope-open-pill" id="openPillBtn">🎶 Open &amp; Play Birthday Melody</button>
+    </div>
+    <button class="envelope-quiet-btn" id="openQuietBtn">Open quietly (mute music)</button>
+  </div>
+</div>
+
+<!-- STICKY MOBILE-READY TOP BAR -->
+<div class="topbar no-print">
+  <div class="brand">✦ <span>SOORYA C</span> · 28<span class="brand-sub"> · A Self-Made Heart</span></div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="musicBtn" title="Toggle Happy Birthday Melody for Soorya C" aria-label="Toggle Birthday Music">
+      <span id="musicIcon">🎵</span>
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="btn-label" id="musicLabel">Birthday Melody</span>
+    </button>
+    <button class="icon-btn" id="spotlightTopBtn" title="Watch Wishes Slideshow" aria-label="Watch Wishes Slideshow">
+      <span>🎬</span><span class="btn-label">Slideshow</span>
+    </button>
+    <button class="icon-btn" id="shareTopBtn" title="Share Soorya C's Birthday Page" aria-label="Share Birthday Page">
+      <span>📲</span><span class="btn-label">Share</span>
+    </button>
+    <button class="icon-btn" id="themeBtn" title="Toggle light/dark theme" aria-label="Toggle Theme">🌙</button>
+    <button class="icon-btn" id="adminBtn" title="Admin tools" aria-label="Admin Panel">🔒</button>
+  </div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+  <div class="badge">Today We Honour Her · Chapter 28</div>
+
+  <div class="honouree-crest" id="nameCrest" role="button" tabindex="0" aria-label="Tap to celebrate Soorya C">
+    <div class="monogram-ring">SC</div>
+    <div class="honouree-sub">Happy 28th Birthday</div>
+    <div class="honouree-name">SOORYA C</div>
+    <div class="honouree-blessings-pill">
+      <span>✨ Tap her name to send a blessing</span> · <span><b id="blessingCount">28</b> cheers</span>
+    </div>
+  </div>
+
+  <h1>She built herself,<br><span>quietly &amp; beautifully.</span></h1>
+  <p class="lead" id="typewriter"></p>
+  <div class="quote">
+    “Soorya didn’t wait for someone to build her a life. She built it herself — and every piece of it is extraordinary.”
+  </div>
+
+  <div class="stats">
+    <div class="stat" onclick="statSparkle(this,'28 radiant years of resilience, grace, and self-made strength, Soorya C! 🌟')">
+      <b id="statAge">0</b><small>Years of Strength</small>
+    </div>
+    <div class="stat" onclick="statSparkle(this,'Not once did Soorya C ask for applause — she simply rose and shone. 🌷')">
+      <b>0</b><small>Complaints</small>
+    </div>
+    <div class="stat" onclick="statSparkle(this,'Every storm Soorya C walked through became wisdom in her hands. ✨')">
+      <b>∞</b><small>Storms Overcome</small>
+    </div>
+    <div class="stat" onclick="statSparkle(this,'100% self-built, deeply admired, and celebrated today! 👑')">
+      <b>100%</b><small>Self-Made Heart</small>
+    </div>
+  </div>
+</div>
+
+<!-- SWIPEABLE QUICK INTERACTIVE JOURNEY BAR -->
+<div class="journey-pills no-print">
+  <a class="journey-pill" href="#cakeSection">🎂 Blow Candles</a>
+  <a class="journey-pill" href="#notesSection">✨ 28 Golden Notes</a>
+  <a class="journey-pill" href="#letterSection">💌 Her Letter</a>
+  <a class="journey-pill" href="#wallSection">🌷 Wishes Wall</a>
+  <a class="journey-pill" href="#wishFormSection">✍️ Leave a Wish</a>
+</div>
+
+<!-- INTERACTIVE CAKE FOR SOORYA C -->
+<div class="cake-stage" id="cakeSection">
+  <div class="section-tag">Make A Birthday Wish</div>
+  <h2><span>Soorya’s</span> Birthday Cake</h2>
+  <div class="cake-hint">
+    🎂 Tap each flickering candle — or tap <b>Blow Into Mic</b> and gently blow — to extinguish all 5 candles and unlock Soorya’s birthday celebration!
+  </div>
+
+  <div class="cake" id="cake">
+    <div class="cake-glow"></div>
+    <div class="cake-topper">SOORYA · 28</div>
+    <div class="cake-plate"></div>
+    <div class="cake-layer l1"><div class="frosting-drip"></div></div>
+    <div class="cake-layer l2"><div class="frosting-drip"></div></div>
+    <div class="cake-layer l3"><div class="frosting-drip"></div></div>
+    <div class="cherry" style="left:32px;bottom:88px;"></div>
+    <div class="cherry" style="left:108px;bottom:88px;"></div>
+    <div class="cherry" style="left:184px;bottom:88px;"></div>
+    <!-- candles injected by JS -->
+  </div>
+
+  <div class="cake-actions no-print">
+    <button class="pill-action" id="micBlowBtn" onclick="toggleMicBlow()">🎙️ Blow Into Mic</button>
+    <button class="pill-action" id="blowAllBtn" onclick="blowOneRandomCandle()">🌬️ Blow Next Candle</button>
+    <button class="pill-action" id="relightBtn" onclick="relightCandles()" style="display:none;">🔥 Relight Candles</button>
+  </div>
+
+  <div class="mic-meter-wrap no-print" id="micMeterWrap">
+    <div class="mic-meter-bar"><div class="mic-meter-fill" id="micMeterFill"></div></div>
+    <div class="mic-meter-label">Blow gently toward your phone or laptop mic 🌬️</div>
+  </div>
+
+  <!-- Secret Birthday Wish Sky (unlocked after candles go out) -->
+  <div class="secret-wish-box no-print" id="secretWishBox">
+    <h4>🌠 Seal Your 28th Birthday Wish, <span>Soorya C</span></h4>
+    <p>Make a private wish just for your 28th year — it stays between you and the stars, then launches across the sky.</p>
+    <div class="secret-wish-row" id="secretWishForm">
+      <input type="text" id="secretWishInput" maxlength="160" placeholder="Type your wish for year 28, Soorya...">
+      <button onclick="releaseSecretWish()">Release to the Stars ✨</button>
+    </div>
+  </div>
+</div>
+
+<!-- 28 GOLDEN NOTES JAR FOR SOORYA C -->
+<div class="reasons-stage reveal" id="notesSection">
+  <div class="section-tag">Jar of Reminders</div>
+  <h3>28 Golden Notes for <span>SOORYA C</span></h3>
+  <p class="sub">One reminder for every year of your life — tap whenever you want to remember how deeply you’re admired.</p>
+
+  <div class="note-card-deck" id="noteDeck">
+    <div class="note-number" id="noteNumber">Note #1 of 28 · Quiet Strength</div>
+    <div class="note-text" id="noteText"></div>
+  </div>
+
+  <div class="reasons-controls no-print">
+    <button class="gold-btn" onclick="drawNextNote()">✨ Draw Another Note for Soorya</button>
+    <button class="pill-action" onclick="drawRandomNote()">🔀 Surprise Note</button>
+  </div>
+  <div class="reasons-progress">Notes unwrapped: <b id="notesSeenCount">1</b> of 28</div>
+</div>
+
+<!-- PERSONAL LETTER TO SOORYA C -->
+<div class="letter reveal" id="letterSection">
+  <div class="label">A Letter to SOORYA C</div>
+  <p id="letterView"></p>
+  <textarea id="letterEdit" style="display:none"></textarea>
+  <div class="letter-footer no-print">
+    <div class="letter-footer-btns">
+      <button class="pill-action" id="readLetterBtn" onclick="toggleReadLetter()">🔊 Read Aloud</button>
+      <button class="warmth-btn" id="warmthBtn" onclick="sendWarmth(event)">
+        💛 Send Warmth · <b id="warmthCount">28</b>
+      </button>
+    </div>
+    <div id="letterEditHint" style="display:none">
+      <button class="gold-btn" id="letterSave" style="padding:8px 18px;font-size:.84rem;">Save Letter</button>
+    </div>
+  </div>
+</div>
+
+<!-- WISHES WALL -->
+<div class="wall-wrap reveal" id="wallSection">
+  <div class="wall-head">
+    <h2>Wishes for <span>SOORYA C</span></h2>
+    <div class="count" id="count">0 wishes so far</div>
+  </div>
+
+  <div class="goal">
+    <div class="goal-row">
+      <span>Goal: <b>28 wishes</b> — one for every year of Soorya’s life</span>
+      <span id="goalText">0 / 28</span>
+    </div>
+    <div class="bar"><div class="fill" id="goalFill"></div></div>
+  </div>
+
+  <div class="controls no-print">
+    <div class="controls-left">
+      <input type="search" id="search" placeholder="🔍 Search wishes for Soorya...">
+      <select id="sort" aria-label="Sort wishes">
+        <option value="new">Newest first</option>
+        <option value="loved">Most loved ❤️</option>
+        <option value="old">Oldest first</option>
+      </select>
+    </div>
+    <button class="pill-action" onclick="openSpotlight()">🎬 Play Wishes Slideshow</button>
+  </div>
+
+  <div class="chips no-print" id="chips"></div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- LEAVE A WISH FORM -->
+<div class="form-card reveal" id="wishFormSection">
+  <h3>Leave a Wish for <span>SOORYA C</span></h3>
+  <p class="hint">A sentence, a cherished memory, or a thank-you — write something that will make Soorya smile on her day.</p>
+
+  <div class="prompt-starters no-print">
+    <button type="button" class="starter-chip" onclick="useStarter('Happy 28th Birthday, Soorya C! What I admire most about you is ')">✨ What I admire most...</button>
+    <button type="button" class="starter-chip" onclick="useStarter('Thank you, Soorya, for always showing how ')">🌷 Thank you for...</button>
+    <button type="button" class="starter-chip" onclick="useStarter('A favourite memory with you, Soorya, is ')">🌟 Favourite memory...</button>
+    <button type="button" class="starter-chip" onclick="useStarter('In your 28th year, Soorya C, may life bring you ')">🔥 Wish for year 28...</button>
+  </div>
+
+  <label for="wishText">Your birthday wish</label>
+  <textarea id="wishText" rows="4" placeholder="Write your heartfelt birthday wish for Soorya C..."></textarea>
+  <div class="counter" id="counter">0 / 500</div>
+
+  <label for="wishFrom">Your name (or “Someone cheering for Soorya”)</label>
+  <input id="wishFrom" type="text" placeholder="Your name">
+
+  <label for="wishCat">Wish category</label>
+  <select id="wishCat">
+    <option value="Admiration">Admiration</option>
+    <option value="Gratitude">Gratitude</option>
+    <option value="Memory">Memory</option>
+    <option value="Encouragement">Encouragement</option>
+  </select>
+
+  <label>Add a keepsake emblem</label>
+  <div class="sticker-picker" id="stickerPicker">
+    <button type="button" class="sticker-opt selected" data-sticker="🌷">🌷 Rose</button>
+    <button type="button" class="sticker-opt" data-sticker="👑">👑 Crown</button>
+    <button type="button" class="sticker-opt" data-sticker="✨">✨ Starlight</button>
+    <button type="button" class="sticker-opt" data-sticker="🕯️">🕯️ Warm Light</button>
+    <button type="button" class="sticker-opt" data-sticker="🦋">🦋 New Chapter</button>
+  </div>
+
+  <button class="primary" id="sendBtn" onclick="addWish()">Send My Wish to Soorya C 🌿</button>
+</div>
+
+<!-- PERSONALIZED KEEPSAKE CERTIFICATE & SHARE -->
+<div class="keepsake-bar reveal no-print">
+  <div>
+    <h4>🎁 Keepsake &amp; Share for <span>SOORYA C</span></h4>
+    <p>Download Soorya’s golden birthday poster or share this celebration link on WhatsApp / Instagram.</p>
+  </div>
+  <div class="keepsake-actions">
+    <button class="gold-btn" onclick="downloadKeepsakeCard()">⬇ Keepsake Poster</button>
+    <button class="pill-action" onclick="sharePage()">📲 Share Page</button>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel no-print">
+  <h4>Admin <span>Panel</span></h4>
+  <p class="admin-hint">Management tools — visible while unlocked (default password: <b>birthday28</b>).</p>
+  <div class="row">
+    <button onclick="exportJSON()">⬇ Export wishes (JSON)</button>
+    <button onclick="window.print()">🖨 Print / Save Booklet PDF</button>
+    <button onclick="changePasswordModal()">🔑 Change admin password</button>
+    <button class="danger" onclick="deleteAllModal()">✕ Clear all wishes</button>
+    <button onclick="lockAdmin()">🔒 Lock panel</button>
+  </div>
+</div>
+
+<footer>
+  Built with love &amp; admiration for <b>SOORYA C</b> — a woman who never asked for help, and proof that she is deeply seen.
+  <div class="footer-links no-print">
+    <button class="footer-link-btn" id="replayEnvelopeBtn">💌 Replay Welcome Envelope</button>
+    <button class="footer-link-btn" onclick="toggleMusicBox()">🎶 Toggle Birthday Song</button>
+  </div>
+  <span style="font-size:.75rem;display:block;margin-top:8px;">✨ Tap anywhere on the background to sprinkle birthday confetti for Soorya.</span>
+</footer>
+
+<!-- SPOTLIGHT SLIDESHOW MODAL (WITH TOUCH SWIPE) -->
+<div class="modal-backdrop no-print" id="spotlightModal" role="dialog" aria-modal="true" aria-label="Wishes Slideshow for Soorya C">
+  <div class="spotlight-card" id="spotlightCard">
+    <button class="spotlight-close" onclick="closeSpotlight()" title="Close">✕</button>
+    <div class="spotlight-eyebrow" id="spotCounter">Wish 1 of 1 · For SOORYA C</div>
+    <div class="spotlight-quote" id="spotQuote"></div>
+    <div class="spotlight-from" id="spotFrom"></div>
+    <div class="spotlight-cat" id="spotCat"></div>
+    <div class="spotlight-nav">
+      <button class="pill-action" onclick="stepSpotlight(-1)">← Prev</button>
+      <button class="gold-btn" id="spotAutoBtn" onclick="toggleSpotAuto()" style="padding:9px 18px;">⏸ Auto-Play</button>
+      <button class="pill-action" onclick="stepSpotlight(1)">Next →</button>
+    </div>
+    <div class="spotlight-swipe-hint">👈 Swipe left or right to browse wishes 👉</div>
+  </div>
+</div>
+
+<!-- CUSTOM DIALOG MODAL -->
+<div class="modal-backdrop no-print" id="dialogModal" role="dialog" aria-modal="true">
+  <div class="dialog-box">
+    <h4 id="dialogTitle">Admin Access</h4>
+    <p id="dialogMessage"></p>
+    <input type="password" id="dialogInput" style="display:none;" placeholder="Password">
+    <div class="dialog-actions">
+      <button class="pill-action" onclick="closeDialog(null)">Cancel</button>
+      <button class="gold-btn" id="dialogConfirmBtn" style="padding:9px 20px;">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ============ SAFE STORAGE (works in sandboxed previews + mobile browsers + GitHub Pages) ============ */
+const _memStore = {};
+const store = {
+  get(key){
+    try{
+      const v = window.localStorage.getItem(key);
+      if(v !== null) return v;
+    }catch(e){}
+    return Object.prototype.hasOwnProperty.call(_memStore, key) ? _memStore[key] : null;
+  },
+  set(key, val){
+    _memStore[key] = String(val);
+    try{ window.localStorage.setItem(key, String(val)); }catch(e){}
+  }
+};
+
+/* ============ CONSTANTS & PERSONALIZED DATA FOR SOORYA C ============ */
+const STORE_KEY   = 'bday_wishes_soorya_c_28';
+const LETTER_KEY  = 'bday_letter_soorya_c_28';
+const THEME_KEY   = 'bday_theme_28';
+const ADMIN_KEY   = 'bday_admin_pass_28';
+const REACT_KEY   = 'bday_reacted_soorya_28';
+const BLESS_KEY   = 'bday_blessings_soorya_28';
+const WARMTH_KEY  = 'bday_warmth_soorya_28';
+const NOTES_KEY   = 'bday_notes_seen_soorya_28';
+const DEFAULT_PASS = 'birthday28';
+
+const CATEGORIES = ['Admiration','Gratitude','Memory','Encouragement'];
+const AVATAR_COLORS = ['#c9a24b','#b05a6a','#7d8f6a','#7e6a8f','#8a9b6e','#a88660','#9a6f7d','#6a7d8a'];
+const REACTION_TYPES = ['heart','flower','star','fire'];
+const REACTION_EMOJI = { heart:'❤️', flower:'🌷', star:'🌟', fire:'🔥' };
+
+const DEFAULT_LETTER = `Dearest Soorya C,
+
+To the woman who never waited for a handout and never asked for applause: you carried your own weight, calmed your own storms, and built a remarkable life with your own two hands — quietly, gracefully, and without a single complaint.
+
+On your 28th birthday, Soorya, this wall is the world’s way of finally saying out loud what you rarely pause to hear: we see your courage, we admire your heart, and we are endlessly proud of the woman you became. Today, pause, breathe, and let yourself be celebrated.
+
+Happy 28th Birthday, Soorya C. 🌷`;
+
+const TYPEWRITER_TEXT = `28 years of carrying everything on her own — never asking, never complaining, never waiting to be taken care of. Today, Soorya C, the people who admire you get to say it out loud. Welcome to an interactive birthday celebration built just for your self-made heart.`;
+
+const NAME_COMPLIMENTS = [
+  '✨ Here’s to SOORYA C — unbreakable, self-made, and deeply admired!',
+  '🌷 Happy 28th, Soorya C! May this year feel light, joyful, and abundant.',
+  '👑 Every storm Soorya C walked through quietly became her crown.',
+  '🌟 The world is warmer and brighter because Soorya C is in it.',
+  '💛 For the woman who handles everything — today is all about YOU, Soorya!',
+  '🦋 Chapter 28 looks radiant on you, Soorya C!'
+];
+
+const TWENTY_EIGHT_NOTES = [
+  { tag:'Quiet Strength', text:'Because Soorya C turned silent battles into quiet grace — without ever asking anyone for sympathy.' },
+  { tag:'Self-Made Heart', text:'Because everything Soorya C stands on today was earned with her own grit, patience, and integrity.' },
+  { tag:'Rare Kindness', text:'Because even on her hardest days, Soorya C still knew how to show up with warmth and dignity.' },
+  { tag:'Courage', text:'Because when there was no roadmap, Soorya C drew her own — one brave step at a time.' },
+  { tag:'Resilience', text:'Because storms that would make most people quit only made Soorya C steadier and wiser.' },
+  { tag:'Authenticity', text:'Because Soorya C never needed noise to prove her worth — her actions speak louder than words ever could.' },
+  { tag:'Dependability', text:'Because people feel calmer just knowing Soorya C is in the room.' },
+  { tag:'Grace Under Pressure', text:'Because Soorya C carries heavy things so gracefully that people forget how strong you have to be to lift them.' },
+  { tag:'Independence', text:'Because Soorya C built her own safety net, her own standards, and her own peace.' },
+  { tag:'Warmth', text:'Because behind Soorya C’s fierce independence lives one of the most genuine hearts you’ll ever meet.' },
+  { tag:'Focus', text:'Because while others talked about dreams, Soorya C quietly woke up and did the work.' },
+  { tag:'Wisdom', text:'Because 28 years have given Soorya C a depth of perspective that inspires everyone watching.' },
+  { tag:'Dignity', text:'Because Soorya C never compromised who she is just to take an easier path.' },
+  { tag:'Unspoken Care', text:'Because Soorya C notices the small details that make other people feel remembered.' },
+  { tag:'Perseverance', text:'Because every closed door in Soorya C’s story eventually bowed to her persistence.' },
+  { tag:'Light', text:'Because Soorya C didn’t wait to find light — she became her own lantern.' },
+  { tag:'Balance', text:'Because Soorya C proves you can be both fiercely strong and deeply gentle at the exact same time.' },
+  { tag:'Pride', text:'Because your younger self would look at Soorya C at 28 with awe and happy tears.' },
+  { tag:'Patience', text:'Because Soorya C trusted timing even when the chapters felt long and lonely.' },
+  { tag:'Brilliance', text:'Because Soorya C solves problems calmly before anyone else even realizes something was broken.' },
+  { tag:'Growth', text:'Because year after year, Soorya C kept outgrowing everything meant to hold her back.' },
+  { tag:'Heart', text:'Because loving and admiring Soorya C is one of the easiest things in the world.' },
+  { tag:'Peace', text:'Because in year 28, Soorya C deserves mornings without rush and nights full of deep peace.' },
+  { tag:'Joy', text:'Because Soorya C deserves laughter that makes her eyes crinkle and worries melt away.' },
+  { tag:'Support', text:'Because even a self-made woman deserves a whole wall of people cheering her name: SOORYA C!' },
+  { tag:'Abundance', text:'Because everything Soorya C planted in patience is ready to bloom in her 28th year.' },
+  { tag:'Celebration', text:'Because today isn’t about what Soorya C can carry — it’s about letting the world carry joy to her.' },
+  { tag:'Chapter 28', text:'Happy 28th Birthday, Soorya C — the best, softest, brightest chapters of your life begin right now.' }
+];
+
+const seed = [
+  { text:"Happy 28th Birthday, Soorya C! 28 years of carrying it all with grace — and standing stronger than ever. Today, the world finally gets to celebrate you the way you truly deserve.", from:"People who've watched you shine", cat:"Admiration", sticker:"👑", ts:Date.now()-3*86400000,
+    reactions:{heart:5,flower:2,star:4,fire:2} },
+  { text:"Soorya, you never asked for help, so the universe sends you this: a wall full of people saying — we see how hard you've worked, and we couldn't be prouder of you.", from:"A wish from the heart", cat:"Admiration", sticker:"✨", ts:Date.now()-2*86400000,
+    reactions:{heart:4,flower:3,star:2,fire:1} },
+  { text:"For Soorya C — the woman who fixed everything by herself: today, let everyone celebrate you. Sit back, smile, and soak in every ounce of love on your birthday!", from:"With deep gratitude", cat:"Gratitude", sticker:"🌷", ts:Date.now()-1*86400000,
+    reactions:{heart:4,flower:2,star:3,fire:1} },
+  { text:"The strongest people don't make noise; they just build extraordinary lives. Happy 28th to Soorya C — the quietest, toughest, most inspiring heart I know.", from:"Someone cheering for you", cat:"Encouragement", sticker:"🔥", ts:Date.now()-8*3600000,
+    reactions:{heart:3,flower:1,star:4,fire:2} },
+  { text:"Watching you build your path from the ground up, Soorya, has been a masterclass in courage. Grateful to witness your journey — may year 28 bring effortless joy!", from:"A proud friend", cat:"Memory", sticker:"🦋", ts:Date.now()-2*3600000,
+    reactions:{heart:3,flower:3,star:2,fire:1} }
+];
+
+/* ============ WISH STORAGE HELPERS ============ */
+let _idCounter = 0;
+function nextId(){ return ++_idCounter; }
+
+function loadWishes(){
+  try{
+    const raw = store.get(STORE_KEY);
+    if(raw !== null){
+      const saved = JSON.parse(raw);
+      if(Array.isArray(saved)){
+        _idCounter = saved.reduce((m,w)=>Math.max(m, Number(w.id)||0), _idCounter);
+        return saved;
+      }
+    }
+  }catch(e){}
+  const initial = seed.map(w => ({...w, id: nextId()}));
+  saveWishes(initial);
+  return initial;
+}
+function saveWishes(list){
+  _idCounter = list.reduce((m,w)=>Math.max(m, Number(w.id)||0), _idCounter);
+  store.set(STORE_KEY, JSON.stringify(list));
+}
+function loadReacted(){
+  try{ return JSON.parse(store.get(REACT_KEY) || '{}') || {}; }catch(e){ return {}; }
+}
+function saveReacted(map){ store.set(REACT_KEY, JSON.stringify(map)); }
+
+function escapeHtml(s){
+  return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function avatarFor(name){
+  const n = (name||'?').trim();
+  const initials = n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase() || '?';
+  let sum = 0;
+  for(let i=0;i<n.length;i++) sum += n.charCodeAt(i);
+  return { initials, color: AVATAR_COLORS[sum % AVATAR_COLORS.length] };
+}
+function timeAgo(ts){
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff/60000), h = Math.floor(diff/3600000), d = Math.floor(diff/86400000);
+  if(d>1) return d+' days ago';
+  if(d===1) return 'Yesterday';
+  if(h>1) return h+' hours ago';
+  if(m>1) return m+' minutes ago';
+  return 'Just now';
+}
+function timeFull(ts){
+  try{ return new Date(ts).toLocaleString('en-IN',{dateStyle:'long',timeStyle:'short'}); }
+  catch(e){ return new Date(ts).toDateString(); }
+}
+
+let currentCat = 'All';
+let selectedSticker = '🌷';
+let soundMuted = false;
+
+/* ============ MOBILE-SAFE WEB AUDIO & AUTO-PLAY BIRTHDAY MUSIC BOX ============ */
+let audioCtx = null;
+let activeNodes = [];
+
+function unlockAudioContextSync(){
+  if(soundMuted) return null;
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e){ audioCtx = null; }
+  }
+  if(audioCtx){
+    try{
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      // iOS Safari synchronous silent buffer unlock
+      const buf = audioCtx.createBuffer(1, 1, 22050);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
+    }catch(e){}
+  }
+  return audioCtx;
+}
+
+function getCtx(){
+  if(soundMuted) return null;
+  return unlockAudioContextSync();
+}
+
+function playTone(freq, dur, type, vol, delay, trackable){
+  const ctx = getCtx();
+  if(!ctx) return;
+  try{
+    const t0 = ctx.currentTime + (delay||0);
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.linearRampToValueAtTime(vol || .12, t0 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+    if(trackable){
+      activeNodes.push(osc);
+      osc.onended = ()=>{ activeNodes = activeNodes.filter(n => n !== osc); };
+    }
+  }catch(e){}
+}
+
+function playBellNote(freq, dur, delay, vol, trackable){
+  const v = vol || 0.13;
+  playTone(freq, dur, 'sine', v, delay || 0, trackable);
+  playTone(freq * 2, dur * 0.55, 'triangle', v * 0.28, delay || 0, trackable);
+  playTone(freq * 3, dur * 0.28, 'sine', v * 0.08, delay || 0, trackable);
+}
+
+function stopScheduledMusicNodes(){
+  activeNodes.forEach(n => { try{ n.stop(); }catch(e){} });
+  activeNodes = [];
+}
+
+function playPop(){
+  const ctx = getCtx();
+  if(!ctx) return;
+  try{
+    const t0 = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(250, t0);
+    osc.frequency.exponentialRampToValueAtTime(65, t0 + 0.13);
+    gain.gain.setValueAtTime(0.15, t0);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+    osc.connect(gain).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + 0.2);
+  }catch(e){}
+}
+function playChime(){
+  playBellNote(523.25, .55, 0, .11, false);
+  playBellNote(659.25, .55, .09, .11, false);
+  playBellNote(783.99, .7, .18, .12, false);
+}
+function playFinale(){
+  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+  notes.forEach((n,i)=> playBellNote(n, .7, i*0.11, .13, false));
+}
+
+/* Rich Celesta Music-Box Arrangement: "Happy Birthday to Soorya" (C Major, clear on mobile speakers) */
+const HBD_SONG = [
+  // [melodyFreq, beats, optionalHarmonyFreq]
+  [392.00, 0.75, 0],      [392.00, 0.25, 0],
+  [440.00, 1.00, 261.63], [392.00, 1.00, 329.63], [523.25, 1.00, 392.00], [493.88, 2.00, 293.66],
+
+  [392.00, 0.75, 0],      [392.00, 0.25, 0],
+  [440.00, 1.00, 293.66], [392.00, 1.00, 349.23], [587.33, 1.00, 392.00], [523.25, 2.00, 261.63],
+
+  [392.00, 0.75, 0],      [392.00, 0.25, 0],
+  [783.99, 1.00, 261.63], [659.25, 1.00, 329.63], [523.25, 1.00, 392.00], [493.88, 1.00, 349.23], [440.00, 1.85, 261.63],
+
+  [698.46, 0.75, 349.23], [698.46, 0.25, 0],
+  [659.25, 1.00, 261.63], [523.25, 1.00, 392.00], [587.33, 1.00, 293.66], [523.25, 2.50, 261.63]
+];
+let musicTimer = null;
+let musicPlaying = false;
+
+function updateMusicButtonUI(){
+  const btn = document.getElementById('musicBtn');
+  const icon = document.getElementById('musicIcon');
+  const label = document.getElementById('musicLabel');
+  if(musicPlaying){
+    btn.classList.add('playing');
+    icon.textContent = '🎶';
+    label.textContent = 'Playing';
+  } else {
+    btn.classList.remove('playing');
+    icon.textContent = '🎵';
+    label.textContent = 'Birthday Melody';
+  }
+}
+
+function scheduleMusicBoxLoop(initialDelaySec){
+  if(!musicPlaying) return;
+  soundMuted = false;
+  const beatSec = 0.43;
+  let offset = typeof initialDelaySec === 'number' ? initialDelaySec : 0.05;
+
+  HBD_SONG.forEach(([freq, beats, harm])=>{
+    const dur = Math.max(0.45, beats * beatSec * 1.18);
+    playBellNote(freq, dur, offset, 0.13, true);
+    if(harm){
+      playTone(harm, dur * 1.1, 'sine', 0.055, offset, true);
+    }
+    offset += beats * beatSec;
+  });
+
+  clearTimeout(musicTimer);
+  musicTimer = setTimeout(()=>{
+    if(musicPlaying) scheduleMusicBoxLoop(0.1);
+  }, (offset + 0.75) * 1000);
+}
+
+function startBirthdayMusicAuto(initialDelaySec){
+  soundMuted = false;
+  unlockAudioContextSync();
+  stopScheduledMusicNodes();
+  clearTimeout(musicTimer);
+  musicPlaying = true;
+  updateMusicButtonUI();
+  scheduleMusicBoxLoop(typeof initialDelaySec === 'number' ? initialDelaySec : 0.2);
+}
+
+function stopBirthdayMusic(){
+  musicPlaying = false;
+  clearTimeout(musicTimer);
+  stopScheduledMusicNodes();
+  updateMusicButtonUI();
+}
+
+function toggleMusicBox(){
+  if(musicPlaying){
+    stopBirthdayMusic();
+    toast('🎵 Birthday melody paused.');
+  } else {
+    startBirthdayMusicAuto(0.05);
+    toast('🎶 Playing Happy Birthday for SOORYA C ✨');
+  }
+}
+document.getElementById('musicBtn').onclick = toggleMusicBox;
+
+/* Try gentle autoplay on load if browser permits; guaranteed start when opening envelope! */
+window.addEventListener('load', ()=>{
+  try{
+    const testCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(testCtx.state === 'running'){
+      audioCtx = testCtx;
+      startBirthdayMusicAuto(0.15);
+    } else {
+      testCtx.close().catch(()=>{});
+    }
+  }catch(e){}
+});
+
+/* ============ TOAST, CONFETTI & FLOATING HEARTS ============ */
+function toast(msg){
+  const wrap = document.getElementById('toasts');
+  while(wrap.children.length >= 1) wrap.firstElementChild.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(()=>{
+    t.style.opacity='0';
+    t.style.transition='opacity .38s';
+    setTimeout(()=>t.remove(), 380);
+  }, 3300);
+}
+function fullConfetti(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#c9a24b','#b05a6a','#e8d5a8','#7d8f6a','#ffffff','#f0c978'];
+  const layer = document.createElement('div');
+  layer.className = 'confetti';
+  const count = window.innerWidth < 600 ? 48 : 75;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('i');
+    p.style.left = Math.random()*100 + '%';
+    p.style.background = colors[i % colors.length];
+    p.style.borderRadius = Math.random() > .45 ? '50%' : '2px';
+    p.style.animationDuration = (2.0 + Math.random()*2.4) + 's';
+    p.style.animationDelay = (Math.random()*0.45) + 's';
+    layer.appendChild(p);
+  }
+  document.body.appendChild(layer);
+  setTimeout(()=>layer.remove(), 5000);
+}
+function burstAt(x, y){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = ['#c9a24b','#b05a6a','#e8d5a8','#7d8f6a','#f7dc9c'];
+  const layer = document.createElement('div');
+  layer.className = 'burst';
+  layer.style.left = x + 'px';
+  layer.style.top = y + 'px';
+  for(let i=0;i<14;i++){
+    const p = document.createElement('i');
+    const angle = (Math.PI*2*i)/14 + Math.random()*.35;
+    const dist = 48 + Math.random()*75;
+    p.style.setProperty('--dx', Math.cos(angle)*dist + 'px');
+    p.style.setProperty('--dy', Math.sin(angle)*dist + 'px');
+    p.style.background = colors[i % colors.length];
+    p.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    layer.appendChild(p);
+  }
+  document.body.appendChild(layer);
+  setTimeout(()=>layer.remove(), 1100);
+}
+function spawnHearts(x, y, symbols){
+  const list = symbols || ['💛','🌷','✨','❤️'];
+  for(let i=0;i<5;i++){
+    setTimeout(()=>{
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = list[i % list.length];
+      h.style.left = x + 'px';
+      h.style.top = y + 'px';
+      h.style.setProperty('--hx', ((Math.random()-0.5)*80) + 'px');
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(), 1500);
+    }, i*80);
+  }
+}
+
+/* Tap/Click anywhere on empty background -> confetti sparkle */
+let lastBurst = 0;
+document.addEventListener('click', (e)=>{
+  if(e.target.closest('button, input, textarea, select, a, .wish, .cake, .react-btn, .honouree-crest, .envelope-card, .spotlight-card, .dialog-box')) return;
+  const now = Date.now();
+  if(now - lastBurst < 180) return;
+  lastBurst = now;
+  burstAt(e.clientX, e.clientY);
+});
+
+/* ============ FLOATING PETALS ============ */
+(function(){
+  const wrap = document.getElementById('petals');
+  const count = window.innerWidth < 600 ? 12 : 18;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'petal' + (i % 3 === 0 ? ' rose-petal' : '');
+    p.style.left = Math.random()*100 + '%';
+    p.style.animationDuration = (11 + Math.random()*14) + 's';
+    p.style.animationDelay = (-Math.random()*16) + 's';
+    p.style.transform = 'scale(' + (0.5 + Math.random()*0.8) + ')';
+    wrap.appendChild(p);
+  }
+})();
+
+/* ============ WELCOME ENVELOPE -> AUTO-PLAYS BIRTHDAY SOUND ON OPEN ============ */
+let introStarted = false;
+function startHeroAnimations(){
+  if(introStarted) return;
+  introStarted = true;
+  const el = document.getElementById('typewriter');
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor-blink';
+  let i = 0;
+  function step(){
+    if(i <= TYPEWRITER_TEXT.length){
+      el.textContent = TYPEWRITER_TEXT.slice(0, i);
+      el.appendChild(cursor);
+      i++;
+      setTimeout(step, 17 + Math.random()*15);
+    }else{
+      cursor.remove();
+    }
+  }
+  setTimeout(step, 300);
+
+  const ageEl = document.getElementById('statAge');
+  const target = 28;
+  const start = performance.now();
+  const dur = 1400;
+  function tick(now){
+    const t = Math.min(1, (now - start)/dur);
+    const eased = 1 - Math.pow(1-t, 3);
+    ageEl.textContent = Math.round(target * eased);
+    if(t < 1) requestAnimationFrame(tick);
+  }
+  setTimeout(()=> requestAnimationFrame(tick), 380);
+}
+
+function openEnvelope(withSound){
+  const overlay = document.getElementById('envelopeOverlay');
+  if(withSound){
+    // Synchronously unlock iOS/Android WebAudio inside the tap gesture AND auto-play Happy Birthday!
+    soundMuted = false;
+    unlockAudioContextSync();
+    playChime();
+    startBirthdayMusicAuto(0.55);
+  } else {
+    soundMuted = true;
+    stopBirthdayMusic();
+  }
+  overlay.classList.add('opening');
+  fullConfetti();
+  setTimeout(()=>{
+    overlay.classList.add('hidden');
+    overlay.classList.remove('opening');
+    startHeroAnimations();
+    toast(withSound
+      ? '🎶 Happy 28th Birthday, SOORYA C! Playing your birthday song ✨'
+      : '🎂 Happy 28th Birthday, SOORYA C! Welcome to your wishes wall.');
+  }, 580);
+}
+document.getElementById('openSealBtn').onclick = ()=> openEnvelope(true);
+document.getElementById('openPillBtn').onclick = ()=> openEnvelope(true);
+document.getElementById('openQuietBtn').onclick = ()=> openEnvelope(false);
+document.getElementById('replayEnvelopeBtn').onclick = ()=>{
+  const overlay = document.getElementById('envelopeOverlay');
+  overlay.classList.remove('hidden', 'opening');
+};
+
+/* ============ INTERACTIVE NAME CREST (SOORYA C) ============ */
+let blessings = Number(store.get(BLESS_KEY) || 28);
+document.getElementById('blessingCount').textContent = blessings;
+let complimentIdx = 0;
+const SCALE_NOTES = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+
+function celebrateName(e){
+  blessings++;
+  store.set(BLESS_KEY, blessings);
+  document.getElementById('blessingCount').textContent = blessings;
+  const crest = document.getElementById('nameCrest');
+  const rect = crest.getBoundingClientRect();
+  const cx = (e && e.clientX) ? e.clientX : rect.left + rect.width/2;
+  const cy = (e && e.clientY) ? e.clientY : rect.top + rect.height/2;
+  burstAt(cx, cy);
+  spawnHearts(cx, cy, ['✨','👑','🌷','🌟']);
+  playBellNote(SCALE_NOTES[blessings % SCALE_NOTES.length], 0.5, 0, 0.11, false);
+  toast(NAME_COMPLIMENTS[complimentIdx % NAME_COMPLIMENTS.length]);
+  complimentIdx++;
+}
+document.getElementById('nameCrest').addEventListener('click', celebrateName);
+document.getElementById('nameCrest').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); celebrateName(); }
+});
+
+function statSparkle(el, msg){
+  const r = el.getBoundingClientRect();
+  burstAt(r.left + r.width/2, r.top + r.height/2);
+  playBellNote(783.99, 0.4, 0, 0.09, false);
+  toast(msg);
+}
+
+/* ============ INTERACTIVE CAKE + MIC BLOW + SECRET WISH ============ */
+const candleCount = 5;
+const candles = [];
+(function initCake(){
+  const cake = document.getElementById('cake');
+  const positions = [
+    { left: 52, top: 162 },
+    { left: 82, top: 102 },
+    { left: 108, top: 98 },
+    { left: 134, top: 102 },
+    { left: 164, top: 162 }
+  ];
+  positions.forEach((pos, i)=>{
+    const c = document.createElement('div');
+    c.className = 'candle';
+    c.style.left = pos.left + 'px';
+    c.style.top = pos.top + 'px';
+    c.title = 'Candle ' + (i+1) + ' — tap to blow out!';
+    c.innerHTML = '<div class="flame"></div><div class="smoke"></div>';
+    c.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      extinguishCandle(c, e.clientX, e.clientY);
+    });
+    cake.appendChild(c);
+    candles.push(c);
+  });
+})();
+
+function extinguishCandle(c, x, y){
+  if(c.classList.contains('out')) return;
+  c.classList.add('out');
+  playPop();
+  const rect = c.getBoundingClientRect();
+  burstAt(x || (rect.left + rect.width/2), y || rect.top);
+  const remaining = document.querySelectorAll('#cake .candle:not(.out)').length;
+  if(remaining === 0){
+    stopMicBlow();
+    const cake = document.getElementById('cake');
+    cake.classList.add('celebrated');
+    document.getElementById('relightBtn').style.display = 'inline-flex';
+    document.getElementById('blowAllBtn').style.display = 'none';
+    document.getElementById('secretWishBox').classList.add('show');
+    playFinale();
+    if(!musicPlaying && !soundMuted){
+      startBirthdayMusicAuto(0.65);
+    }
+    fullConfetti();
+    setTimeout(()=>{
+      toast('🎂 Happy 28th Birthday, SOORYA C! Make your birthday wish below ✨');
+    }, 220);
+  } else {
+    toast('🕯️ Candle ' + (candleCount - remaining) + ' of ' + candleCount + ' out — keep going, Soorya! 🌬️');
+  }
+}
+
+function blowOneRandomCandle(){
+  const lit = Array.from(document.querySelectorAll('#cake .candle:not(.out)'));
+  if(!lit.length) return;
+  extinguishCandle(lit[0]);
+}
+
+function relightCandles(){
+  candles.forEach(c => c.classList.remove('out'));
+  document.getElementById('cake').classList.remove('celebrated');
+  document.getElementById('relightBtn').style.display = 'none';
+  document.getElementById('blowAllBtn').style.display = 'inline-flex';
+  playChime();
+  toast('🔥 Candles relit for Soorya C — ready for another wish!');
+}
+
+/* Optional Microphone Blow Detection */
+let micStream = null;
+let micAnimId = null;
+async function toggleMicBlow(){
+  if(micStream){
+    stopMicBlow();
+    toast('🎙️ Microphone turned off.');
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    toast('🎙️ Mic unavailable here — tap the candles or "Blow Next Candle"!');
+    return;
+  }
+  try{
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = getCtx() || new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaStreamSource(micStream);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    const data = new Uint8Array(analyser.frequencyBinCount);
+
+    document.getElementById('micBlowBtn').classList.add('active');
+    document.getElementById('micBlowBtn').textContent = '🎙️ Listening... (Stop)';
+    document.getElementById('micMeterWrap').classList.add('show');
+    toast('🌬️ Blow gently toward your mic to put out Soorya’s candles!');
+
+    let lastBlowTime = 0;
+    function checkBlow(){
+      if(!micStream) return;
+      analyser.getByteFrequencyData(data);
+      let sum = 0;
+      for(let i=0;i<30;i++) sum += data[i];
+      const avg = sum / 30;
+      const pct = Math.min(100, Math.round((avg / 140) * 100));
+      document.getElementById('micMeterFill').style.width = pct + '%';
+
+      const now = Date.now();
+      if(avg > 76 && now - lastBlowTime > 420){
+        lastBlowTime = now;
+        blowOneRandomCandle();
+      }
+      micAnimId = requestAnimationFrame(checkBlow);
+    }
+    checkBlow();
+  }catch(err){
+    stopMicBlow();
+    toast('🎙️ Mic permission declined — tap each candle directly to blow it out!');
+  }
+}
+function stopMicBlow(){
+  if(micAnimId) cancelAnimationFrame(micAnimId);
+  micAnimId = null;
+  if(micStream){
+    micStream.getTracks().forEach(t => t.stop());
+    micStream = null;
+  }
+  const btn = document.getElementById('micBlowBtn');
+  if(btn){
+    btn.classList.remove('active');
+    btn.textContent = '🎙️ Blow Into Mic';
+  }
+  const wrap = document.getElementById('micMeterWrap');
+  if(wrap) wrap.classList.remove('show');
+}
+
+function releaseSecretWish(){
+  const input = document.getElementById('secretWishInput');
+  const val = input.value.trim();
+  if(!val){
+    toast('✨ Type a birthday wish first, Soorya — even one word!');
+    return;
+  }
+  input.value = '';
+  input.blur();
+  for(let i=0;i<3;i++){
+    setTimeout(()=>{
+      const star = document.createElement('div');
+      star.className = 'shooting-star';
+      star.style.left = (12 + i*8) + 'vw';
+      star.style.top = (76 - i*5) + 'vh';
+      document.body.appendChild(star);
+      setTimeout(()=>star.remove(), 1600);
+    }, i*220);
+  }
+  playFinale();
+  fullConfetti();
+  toast('🌠 Sealed in the stars! May your 28th-year wish come true, Soorya C.');
+}
+
+/* ============ 28 GOLDEN NOTES JAR ============ */
+let currentNoteIdx = 0;
+let seenNotes = new Set([0]);
+try{
+  const savedSeen = JSON.parse(store.get(NOTES_KEY) || '[0]');
+  if(Array.isArray(savedSeen)) savedSeen.forEach(n => seenNotes.add(Number(n)));
+}catch(e){}
+
+function renderNote(idx, animate){
+  const deck = document.getElementById('noteDeck');
+  const item = TWENTY_EIGHT_NOTES[idx % TWENTY_EIGHT_NOTES.length];
+  seenNotes.add(idx);
+  store.set(NOTES_KEY, JSON.stringify(Array.from(seenNotes)));
+
+  const updateContent = ()=>{
+    document.getElementById('noteNumber').textContent =
+      'Note #' + (idx + 1) + ' of 28 · ' + item.tag;
+    document.getElementById('noteText').textContent = '“' + item.text + '”';
+    document.getElementById('notesSeenCount').textContent = seenNotes.size;
+  };
+
+  if(animate){
+    deck.classList.add('flipping');
+    playBellNote(659.25 + (idx % 5)*60, 0.42, 0, 0.08, false);
+    setTimeout(()=>{
+      updateContent();
+      deck.classList.remove('flipping');
+    }, 210);
+  } else {
+    updateContent();
+  }
+}
+function drawNextNote(){
+  currentNoteIdx = (currentNoteIdx + 1) % TWENTY_EIGHT_NOTES.length;
+  renderNote(currentNoteIdx, true);
+}
+function drawRandomNote(){
+  let next = Math.floor(Math.random() * TWENTY_EIGHT_NOTES.length);
+  if(next === currentNoteIdx) next = (next + 1) % TWENTY_EIGHT_NOTES.length;
+  currentNoteIdx = next;
+  renderNote(currentNoteIdx, true);
+}
+renderNote(0, false);
+
+/* ============ LETTER + READ ALOUD + SEND WARMTH ============ */
+function loadLetter(){ return store.get(LETTER_KEY) || DEFAULT_LETTER; }
+function showLetter(){ document.getElementById('letterView').textContent = loadLetter(); }
+
+document.getElementById('letterSave').onclick = ()=>{
+  const v = document.getElementById('letterEdit').value.trim();
+  if(!v){ toast('Letter cannot be empty.'); return; }
+  store.set(LETTER_KEY, v);
+  showLetter();
+  toast('💌 Letter for Soorya C saved.');
+};
+
+let readingAloud = false;
+function toggleReadLetter(){
+  const btn = document.getElementById('readLetterBtn');
+  if(!('speechSynthesis' in window)){
+    toast('🔊 Voice playback is not supported in this browser.');
+    return;
+  }
+  if(readingAloud){
+    window.speechSynthesis.cancel();
+    readingAloud = false;
+    btn.textContent = '🔊 Read Aloud';
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(loadLetter());
+  utter.rate = 0.92;
+  utter.pitch = 1.04;
+  utter.onend = ()=>{
+    readingAloud = false;
+    btn.textContent = '🔊 Read Aloud';
+  };
+  utter.onerror = ()=>{
+    readingAloud = false;
+    btn.textContent = '🔊 Read Aloud';
+  };
+  readingAloud = true;
+  btn.textContent = '⏹ Stop Reading';
+  window.speechSynthesis.speak(utter);
+}
+
+let warmthTotal = Number(store.get(WARMTH_KEY) || 28);
+document.getElementById('warmthCount').textContent = warmthTotal;
+function sendWarmth(e){
+  warmthTotal++;
+  store.set(WARMTH_KEY, warmthTotal);
+  document.getElementById('warmthCount').textContent = warmthTotal;
+  const btn = document.getElementById('warmthBtn');
+  const r = btn.getBoundingClientRect();
+  spawnHearts(
+    (e && e.clientX) ? e.clientX : r.left + r.width/2,
+    (e && e.clientY) ? e.clientY : r.top,
+    ['💛','🌷','✨','🤍']
+  );
+  playBellNote(587.33, 0.38, 0, 0.08, false);
+  if(warmthTotal % 5 === 0){
+    toast('💛 ' + warmthTotal + ' waves of warmth sent to Soorya C!');
+  }
+}
+
+/* ============ WISHES WALL RENDER ============ */
+function totalReactions(w){
+  const r = w.reactions || {};
+  return (r.heart||0) + (r.flower||0) + (r.star||0) + (r.fire||0);
+}
+
+function render(){
+  const wishes = loadWishes();
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  let list = wishes.filter(w =>
+    (currentCat==='All' || w.cat===currentCat) &&
+    ( !q || (w.text+' '+w.from).toLowerCase().includes(q) )
+  );
+  const sort = document.getElementById('sort').value;
+  list = list.slice().sort((a,b)=>{
+    if(sort === 'loved') return totalReactions(b) - totalReactions(a) || b.ts - a.ts;
+    return sort === 'new' ? b.ts - a.ts : a.ts - b.ts;
+  });
+
+  document.getElementById('count').textContent =
+    wishes.length + (wishes.length === 1 ? ' wish for Soorya' : ' wishes for Soorya so far');
+  renderChips(wishes);
+
+  const total = wishes.length, goal = 28;
+  document.getElementById('goalText').textContent = total + ' / ' + goal;
+  document.getElementById('goalFill').style.width = Math.min(100, (total/goal)*100) + '%';
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  if(list.length === 0){
+    grid.innerHTML = '<div class="empty">No matching wishes yet — leave a heartfelt note for Soorya C below! ✨</div>';
+    return;
+  }
+  const reacted = loadReacted();
+  list.forEach((w,i)=>{
+    const av = avatarFor(w.from);
+    const card = document.createElement('div');
+    card.className = 'wish';
+    card.style.animationDelay = Math.min(i*45, 400) + 'ms';
+
+    const r = w.reactions || {heart:0,flower:0,star:0,fire:0};
+    let reactionsHtml = '<div class="reactions">';
+    REACTION_TYPES.forEach(type=>{
+      const my = (reacted[w.id]||[]).includes(type);
+      reactionsHtml += '<button class="react-btn'+(my?' active':'')+'" onclick="toggleReact(\''+w.id+'\',\''+type+'\',this)">'
+        + REACTION_EMOJI[type] + ' <span>'+ (r[type]||0) +'</span></button>';
+    });
+    reactionsHtml += '</div>';
+
+    const stickerHtml = w.sticker ? '<span class="wish-sticker">'+escapeHtml(w.sticker)+'</span>' : '';
+
+    card.innerHTML =
+      '<div>' +
+        '<span class="quote-mark">&rdquo;</span>' +
+        '<div class="top-row">' +
+          '<div class="avatar" style="background:'+av.color+'">'+escapeHtml(av.initials)+'</div>' +
+          '<div><div class="who">'+escapeHtml(w.from||'A friend')+' '+stickerHtml+'</div>' +
+          '<span class="tag tag-'+escapeHtml(w.cat)+'">'+escapeHtml(w.cat)+'</span></div>' +
+        '</div>' +
+        '<p>'+escapeHtml(w.text)+'</p>' +
+      '</div>' +
+      '<div>' +
+        '<div class="meta">' +
+          '<span title="'+escapeHtml(timeFull(w.ts))+'">'+timeAgo(w.ts)+'</span>' +
+          '<button class="del" onclick="deleteWishModal(\''+w.id+'\')">Remove</button>' +
+        '</div>' + reactionsHtml +
+      '</div>';
+    grid.appendChild(card);
+  });
+}
+
+function renderChips(wishes){
+  const wrap = document.getElementById('chips');
+  wrap.innerHTML = '';
+  ['All', ...CATEGORIES].forEach(c=>{
+    const n = c==='All' ? wishes.length : wishes.filter(w=>w.cat===c).length;
+    const chip = document.createElement('button');
+    chip.className = 'chip' + (c===currentCat ? ' active' : '');
+    chip.textContent = c + (c==='All' ? ' · '+n : (n ? ' · '+n : ''));
+    chip.onclick = ()=>{ currentCat = c; render(); };
+    wrap.appendChild(chip);
+  });
+}
+
+/* ============ REACTIONS ============ */
+function toggleReact(wishId, type, btn){
+  const list = loadWishes();
+  const w = list.find(x => String(x.id)===String(wishId));
+  if(!w) return;
+  w.reactions = w.reactions || {heart:0,flower:0,star:0,fire:0};
+  const map = loadReacted();
+  const key = String(wishId);
+  map[key] = map[key] || [];
+  const idx = map[key].indexOf(type);
+  const rect = btn.getBoundingClientRect();
+  if(idx === -1){
+    w.reactions[type] = (w.reactions[type]||0) + 1;
+    map[key].push(type);
+    burstAt(rect.left + rect.width/2, rect.top + rect.height/2);
+  }else{
+    w.reactions[type] = Math.max(0, (w.reactions[type]||0) - 1);
+    map[key].splice(idx,1);
+  }
+  saveWishes(list);
+  saveReacted(map);
+  render();
+  playBellNote(659.25, .26, 0, .08, false);
+}
+
+/* ============ FORM STARTERS, STICKERS & ADD WISH ============ */
+document.querySelectorAll('#stickerPicker .sticker-opt').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('#stickerPicker .sticker-opt').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedSticker = btn.getAttribute('data-sticker') || '🌷';
+  });
+});
+
+function useStarter(prefix){
+  const ta = document.getElementById('wishText');
+  ta.value = prefix;
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+  updateCounter();
+  updateSendBtn();
+}
+
+function addWish(){
+  const text = document.getElementById('wishText').value.trim();
+  const from = document.getElementById('wishFrom').value.trim() || 'Someone cheering for Soorya';
+  const cat = document.getElementById('wishCat').value;
+  if(!text){ toast('Write a few words for Soorya C before sending 🌿'); return; }
+  const list = loadWishes();
+  list.push({
+    id: nextId(),
+    text,
+    from,
+    cat,
+    sticker: selectedSticker,
+    ts: Date.now(),
+    reactions: {heart:1,flower:0,star:0,fire:0}
+  });
+  saveWishes(list);
+  document.getElementById('wishText').value = '';
+  document.getElementById('wishFrom').value = '';
+  updateCounter();
+  updateSendBtn();
+  render();
+  playChime();
+  fullConfetti();
+  document.getElementById('wallSection').scrollIntoView({ behavior:'smooth', block:'start' });
+  if(list.length === 28){
+    toast('🌟 28 wishes reached — one for every year of Soorya C’s life!');
+  } else if(list.length % 5 === 0){
+    toast('🌟 '+list.length+' wishes on Soorya C’s wall — she is deeply loved!');
+  } else {
+    toast('🌷 Wish added to Soorya C’s birthday wall — thank you!');
+  }
+}
+
+const MAX = 500;
+function updateCounter(){
+  const len = document.getElementById('wishText').value.trim().length;
+  const c = document.getElementById('counter');
+  c.textContent = len + ' / ' + MAX;
+  c.classList.toggle('warn', len > MAX);
+}
+function updateSendBtn(){
+  const btn = document.getElementById('sendBtn');
+  const len = document.getElementById('wishText').value.trim().length;
+  btn.disabled = len === 0 || len > MAX;
+}
+document.getElementById('wishText').addEventListener('input', ()=>{ updateCounter(); updateSendBtn(); });
+document.getElementById('wishFrom').addEventListener('input', updateSendBtn);
+
+/* ============ SPOTLIGHT SLIDESHOW MODAL + MOBILE TOUCH SWIPE ============ */
+let spotIdx = 0;
+let spotTimer = null;
+let spotAuto = true;
+
+function renderSpotlight(){
+  const list = loadWishes();
+  if(!list.length) return;
+  spotIdx = ((spotIdx % list.length) + list.length) % list.length;
+  const w = list[spotIdx];
+  document.getElementById('spotCounter').textContent =
+    'Wish ' + (spotIdx + 1) + ' of ' + list.length + ' · For SOORYA C';
+  document.getElementById('spotQuote').textContent = '“' + w.text + '”';
+  document.getElementById('spotFrom').textContent =
+    (w.sticker ? w.sticker + ' ' : '') + (w.from || 'A friend');
+  document.getElementById('spotCat').textContent = w.cat + ' · ' + timeAgo(w.ts);
+}
+function openSpotlight(){
+  const list = loadWishes();
+  if(!list.length){ toast('Add a wish first to start the slideshow!'); return; }
+  spotIdx = 0;
+  spotAuto = true;
+  document.getElementById('spotAutoBtn').textContent = '⏸ Auto-Play';
+  renderSpotlight();
+  document.getElementById('spotlightModal').classList.add('open');
+  resetSpotTimer();
+}
+function closeSpotlight(){
+  document.getElementById('spotlightModal').classList.remove('open');
+  clearInterval(spotTimer);
+}
+function stepSpotlight(dir){
+  spotIdx += dir;
+  renderSpotlight();
+  if(spotAuto) resetSpotTimer();
+}
+function toggleSpotAuto(){
+  spotAuto = !spotAuto;
+  document.getElementById('spotAutoBtn').textContent = spotAuto ? '⏸ Auto-Play' : '▶ Paused';
+  if(spotAuto) resetSpotTimer();
+  else clearInterval(spotTimer);
+}
+function resetSpotTimer(){
+  clearInterval(spotTimer);
+  spotTimer = setInterval(()=>{
+    spotIdx++;
+    renderSpotlight();
+  }, 4800);
+}
+document.getElementById('spotlightTopBtn').onclick = openSpotlight;
+
+/* Swipe gesture on Spotlight Card for mobile */
+(function initSpotlightSwipe(){
+  const card = document.getElementById('spotlightCard');
+  let startX = 0, startY = 0;
+  card.addEventListener('touchstart', (e)=>{
+    if(!e.touches.length) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+  card.addEventListener('touchend', (e)=>{
+    if(!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)){
+      stepSpotlight(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+/* ============ NATIVE MOBILE SHARE + KEEPSAKE POSTER ============ */
+async function sharePage(){
+  const shareData = {
+    title: '🎂 Happy 28th Birthday, SOORYA C!',
+    text: 'Open Soorya C’s interactive 28th birthday celebration & leave a heartfelt wish on her wall! ✨',
+    url: window.location.href
+  };
+  if(navigator.share && /^https?:/i.test(window.location.href)){
+    try{
+      await navigator.share(shareData);
+      toast('💛 Shared Soorya C’s birthday page!');
+      return;
+    }catch(err){
+      if(err && err.name === 'AbortError') return;
+    }
+  }
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(window.location.href);
+      toast('🔗 Link copied! Paste it on WhatsApp or Instagram for Soorya C.');
+      return;
+    }
+  }catch(e){}
+  toast('📲 Once live on GitHub Pages, tap Share to send directly via WhatsApp!');
+}
+document.getElementById('shareTopBtn').onclick = sharePage;
+
+function downloadKeepsakeCard(){
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 850;
+  const ctx = canvas.getContext('2d');
+
+  const grad = ctx.createLinearGradient(0, 0, 1200, 850);
+  grad.addColorStop(0, '#faf6ef');
+  grad.addColorStop(1, '#f1e6d2');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1200, 850);
+
+  ctx.strokeStyle = '#c9a24b';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(42, 42, 1116, 766);
+  ctx.strokeStyle = '#e2c98d';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(56, 56, 1088, 738);
+
+  ctx.beginPath();
+  ctx.arc(600, 148, 44, 0, Math.PI * 2);
+  ctx.fillStyle = '#c9a24b';
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.font = 'bold 30px Georgia, serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('SC', 600, 159);
+
+  ctx.fillStyle = '#b05a6a';
+  ctx.font = '20px Georgia, serif';
+  ctx.fillText('HAPPY 28TH BIRTHDAY · A SELF-MADE HEART', 600, 240);
+
+  ctx.fillStyle = '#2b2330';
+  ctx.font = '78px Georgia, serif';
+  ctx.fillText('SOORYA C', 600, 335);
+
+  ctx.strokeStyle = '#c9a24b';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(440, 370);
+  ctx.lineTo(760, 370);
+  ctx.stroke();
+
+  ctx.fillStyle = '#4a424e';
+  ctx.font = 'italic 30px Georgia, serif';
+  ctx.fillText('“She built herself, quietly & beautifully —', 600, 438);
+  ctx.fillText('and every piece of the life she built is extraordinary.”', 600, 482);
+
+  const wishCount = loadWishes().length;
+  ctx.fillStyle = '#a87f2f';
+  ctx.font = 'bold 24px Georgia, serif';
+  ctx.fillText(
+    '28 Years of Strength   ·   ' + wishCount + ' Birthday Wishes   ·   ' + blessings + ' Golden Cheers',
+    600, 585
+  );
+
+  ctx.fillStyle = '#8a8090';
+  ctx.font = '19px Georgia, serif';
+  ctx.fillText('Kept with love from Soorya C’s Interactive Birthday Wishes Wall', 600, 725);
+
+  const link = document.createElement('a');
+  link.download = 'Happy-28th-Birthday-SOORYA-C.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  playChime();
+  toast('🎁 Keepsake poster for SOORYA C downloaded!');
+}
+
+/* ============ CUSTOM DIALOG MODAL & ADMIN TOOLS ============ */
+let dialogCallback = null;
+function openDialog({ title, message, showInput, inputPlaceholder, confirmText }, cb){
+  document.getElementById('dialogTitle').textContent = title || 'Confirm';
+  document.getElementById('dialogMessage').textContent = message || '';
+  const inp = document.getElementById('dialogInput');
+  if(showInput){
+    inp.style.display = 'block';
+    inp.value = '';
+    inp.placeholder = inputPlaceholder || '';
+    setTimeout(()=>inp.focus(), 60);
+  } else {
+    inp.style.display = 'none';
+  }
+  document.getElementById('dialogConfirmBtn').textContent = confirmText || 'Confirm';
+  dialogCallback = cb;
+  document.getElementById('dialogModal').classList.add('open');
+}
+function closeDialog(result){
+  document.getElementById('dialogModal').classList.remove('open');
+  const cb = dialogCallback;
+  dialogCallback = null;
+  if(cb) cb(result);
+}
+document.getElementById('dialogConfirmBtn').onclick = ()=>{
+  const inp = document.getElementById('dialogInput');
+  const val = inp.style.display !== 'none' ? inp.value : true;
+  closeDialog(val);
+};
+document.getElementById('dialogInput').addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter') document.getElementById('dialogConfirmBtn').click();
+});
+
+function adminPass(){ return store.get(ADMIN_KEY) || DEFAULT_PASS; }
+function unlockAdmin(pass){
+  if(pass === adminPass()){
+    document.body.classList.add('admin');
+    document.getElementById('adminBtn').textContent = '🔓';
+    document.getElementById('letterEdit').value = loadLetter();
+    document.getElementById('letterEditHint').style.display = 'block';
+    document.getElementById('letterEdit').style.display = 'block';
+    document.getElementById('letterView').style.display = 'none';
+    toast('🔓 Admin panel unlocked.');
+  } else {
+    toast('Wrong password — default is birthday28');
+  }
+}
+function lockAdmin(){
+  document.body.classList.remove('admin');
+  document.getElementById('adminBtn').textContent = '🔒';
+  document.getElementById('letterEditHint').style.display = 'none';
+  document.getElementById('letterEdit').style.display = 'none';
+  document.getElementById('letterView').style.display = 'block';
+  toast('🔒 Admin panel locked.');
+}
+document.getElementById('adminBtn').onclick = ()=>{
+  if(document.body.classList.contains('admin')){ lockAdmin(); return; }
+  openDialog({
+    title: 'Unlock Admin Panel',
+    message: 'Enter admin password to edit Soorya’s letter or manage wishes:',
+    showInput: true,
+    inputPlaceholder: 'Enter password...',
+    confirmText: 'Unlock'
+  }, (val)=>{
+    if(val !== null) unlockAdmin(val);
+  });
+};
+
+function changePasswordModal(){
+  openDialog({
+    title: 'Set New Admin Password',
+    message: 'Enter a new password for the admin panel:',
+    showInput: true,
+    inputPlaceholder: 'New password',
+    confirmText: 'Save Password'
+  }, (newPass)=>{
+    if(newPass && String(newPass).trim()){
+      store.set(ADMIN_KEY, String(newPass).trim());
+      toast('🔑 Admin password updated.');
+    }
+  });
+}
+
+function deleteWishModal(id){
+  openDialog({
+    title: 'Remove Wish?',
+    message: 'Are you sure you want to remove this wish from Soorya C’s wall?',
+    showInput: false,
+    confirmText: 'Remove'
+  }, (ok)=>{
+    if(!ok) return;
+    const list = loadWishes().filter(w => String(w.id)!==String(id));
+    saveWishes(list);
+    render();
+    toast('Wish removed.');
+  });
+}
+
+function deleteAllModal(){
+  openDialog({
+    title: 'Clear All Wishes?',
+    message: 'This will remove all wishes currently on the wall. Continue?',
+    showInput: false,
+    confirmText: 'Clear All'
+  }, (ok)=>{
+    if(!ok) return;
+    store.set(STORE_KEY, '[]');
+    render();
+    toast('All wishes cleared.');
+  });
+}
+
+function exportJSON(){
+  const data = JSON.stringify(loadWishes(), null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'soorya-c-birthday-wishes-28.json';
+  a.click();
+  toast('📁 Soorya C’s wishes exported as JSON keepsake!');
+}
+
+/* ============ THEME & ESCAPE KEY ============ */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t==='dark' ? '☀️' : '🌙';
+  const metaTheme = document.getElementById('metaThemeColor');
+  if(metaTheme) metaTheme.setAttribute('content', t==='dark' ? '#19141d' : '#faf6ef');
+}
+document.getElementById('themeBtn').onclick = ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const next = cur==='dark' ? 'light' : 'dark';
+  store.set(THEME_KEY, next);
+  applyTheme(next);
+};
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    closeSpotlight();
+    closeDialog(null);
+    const env = document.getElementById('envelopeOverlay');
+    if(!env.classList.contains('hidden')) openEnvelope(false);
+  }
+});
+
+/* ============ SCROLL REVEAL & INIT ============ */
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el=> el.classList.add('in'));
+}
+
+applyTheme(store.get(THEME_KEY) || 'light');
+showLetter();
+document.getElementById('search').addEventListener('input', render);
+document.getElementById('sort').addEventListener('change', render);
+updateCounter();
+updateSendBtn();
+render();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a655112578d8b2a5',t:'MTc5NjQ5NDg0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a655112578d8b2a5',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
